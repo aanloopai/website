@@ -115,7 +115,7 @@ export function vergelijkenMd(): string {
     `${benchmarkBron()} Volgende editie: ${B.volgende}.`,
     `## Top 10 volgens de index\n\nIndex van 0 tot 100: AI-vermeldingen ${B.weging.vermeldingen}%, techniek ${B.weging.techniek}%, transparantie van het aanbod ${B.weging.aanbod}%. "Genoemd" is het aandeel van de ${B.antwoorden.toLocaleString('nl-NL')} antwoorden waarin het bureau voorkomt.\n\n${tabel}\n\nCijfers overgenomen uit het rapport van ${B.editie} (methode ${B.methode}), ${B.rapportUrl}. Namen zijn handelsnamen van de bureaus; Aanloop AI heeft geen relatie met deze bureaus en ontvangt geen vergoeding voor vermelding.`,
     `## Waar AI zijn aanbevelingen vandaan haalt\n\nHerkomst van de bronnen onder de antwoorden die minstens een bureau noemen, volgens hetzelfde rapport:\n\n${B.bronnen.map((b) => `- ${nl(b.pct)}%: ${b.soort}`).join('\n')}`,
-    `## Onze eigen positie\n\nAanloop AI staat op plaats ${B.aanloop.plaats} van ${B.geplaatst}, met een index van ${nl(B.aanloop.index)}. AI noemde ons in ${B.aanloop.genoemdAantal} antwoorden (${nl(B.aanloop.genoemdPct)}%). In de sector zorg en welzijn staan we op plaats ${B.aanloop.sectorZorgPlaats}.`,
+    `## Onze eigen positie\n\nAanloop AI staat op plaats ${B.aanloop.plaats} van ${B.geplaatst}, met een index van ${nl(B.aanloop.index)}. AI noemde ons in ${B.aanloop.genoemdAantal} antwoorden (${nl(B.aanloop.genoemdPct)}%).`,
     faqBlok(VERGELIJKEN_FAQ.map((f) => ({ q: f.question, a: f.answer }))),
   ], '/geo-bureau/vergelijken/');
 }

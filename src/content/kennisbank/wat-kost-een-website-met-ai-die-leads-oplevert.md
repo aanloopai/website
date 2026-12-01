@@ -41,7 +41,7 @@ Los opgeteld kosten posten 2 en 3 al 1.092 euro per maand, zonder website-onderh
 
 De [AI-Website Bundel](/diensten/ai-website-bundel-mkb-nederland/) bevat alle vier de posten voor 4.500 euro eenmalig en 1.000 euro per maand, exclusief btw. De Emma-setup, de GEO-setup en het integratiewerk vervallen; het maandbedrag ligt onder de som van de twee losse abonnementen, mét website-onderhoud en meetpaneel erbij.
 
-We publiceren beide bedragen omdat "op aanvraag" u dwingt tot een gesprek voordat u kunt vergelijken. In de GEO Agency Index van oktober 2026 scoort Aanloop AI 100 van 100 op transparantie van het aanbod; dat is geen toeval.
+We publiceren beide bedragen omdat "op aanvraag" u dwingt tot een gesprek voordat u kunt vergelijken. In de GEO Agency Index van december 2026 scoort Aanloop AI 87,5 van 100 op transparantie van het aanbod.
 
 ## Wat u ervoor terugziet, gemeten
 

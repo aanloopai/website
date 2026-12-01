@@ -48,7 +48,7 @@ Het patroon: weinig bezoek, hoge intentie. Wie via een AI-antwoord binnenkomt, h
 
 ### 1. Pagina's die één vraag letterlijk beantwoorden
 
-De grootste hefboom. Uit de GEO Agency Index van oktober 2026 blijkt dat bij 69,8% van de antwoorden waarin een bureau genoemd wordt, de bron de eigen website van dat bureau is. Niet een gids, niet vakmedia: de eigen pagina die de vraag beantwoordt. Op keukeninbeeld.nl zijn de pagina's die AI-bezoek trekken precies de pagina's met een concrete vraag in de titel en het antwoord bovenaan: "Wat kost een Nobilia keuken", de keukenprijs-index, de merkenpagina's.
+De grootste hefboom. Uit de GEO Agency Index van december 2026 blijkt dat in de antwoorden waarin een bureau genoemd wordt 76,9% van de bronnen de website van een bureau zelf is. Niet een gids, niet vakmedia: de eigen pagina die de vraag beantwoordt. Op keukeninbeeld.nl zijn de pagina's die AI-bezoek trekken precies de pagina's met een concrete vraag in de titel en het antwoord bovenaan: "Wat kost een Nobilia keuken", de keukenprijs-index, de merkenpagina's.
 
 ### 2. Datasets en feiten met bron
 

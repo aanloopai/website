@@ -117,9 +117,9 @@ describe('geo-bureau: benchmark-cijfers compleet en met bron', () => {
 
   it('vergelijkingspagina en blok vermelden de bron en de licentie', () => {
     const v = read('src/pages/geo-bureau/vergelijken.astro');
-    expect(v).toMatch(/goldlemon\.nl\/geo-benchmark/);
+    expect(v).toMatch(/geo-index\.nl/);
     expect(v).toMatch(/CC BY 4\.0|licentie/);
-    expect(GEO_BENCHMARK.bronUrl).toMatch(/^https:\/\/goldlemon\.nl\/geo-benchmark\/$/);
+    expect(GEO_BENCHMARK.bronUrl).toMatch(/^https:\/\/geo-index\.nl\/$/);
     expect(GEO_BENCHMARK.licentie).toBe('CC BY 4.0');
   });
 });
@@ -272,7 +272,7 @@ describe('geo-bureau: AI-feitenlaag (Markdown-twins, JSON-feiten, glossarium)', 
     expect(claims.length).toBeGreaterThanOrEqual(10);
     for (const c of claims) {
       expect(Object.keys(c)).toEqual(['claim', 'source', 'verified']);
-      expect(c.source, c.claim).toMatch(/^https:\/\/(aanloopai\.nl|goldlemon\.nl)\//);
+      expect(c.source, c.claim).toMatch(/^https:\/\/(aanloopai\.nl|geo-index\.nl)\//);
       expect(c.verified, c.claim).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       for (const re of VERBODEN) expect(c.claim, c.claim).not.toMatch(re);
     }

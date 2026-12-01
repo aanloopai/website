@@ -26,7 +26,6 @@ export const GET: APIRoute = () =>
       claim(`Aanloop AI stond in de ${B.naam} van ${B.uitgever}, editie ${B.editie}, op plaats ${B.aanloop.plaats} van ${B.geplaatst}.`, B.bronUrl),
       claim(`Aanloop AI scoorde in die editie ${nl(B.aanloop.index)} op de index, ${nl(B.aanloop.techniek)} van 100 op techniek en ${nl(B.aanloop.aanbod)} van 100 op transparantie van het aanbod.`, B.rapportUrl),
       claim(`AI-assistenten noemden Aanloop AI in ${B.aanloop.genoemdAantal} van de ${B.antwoorden.toLocaleString('nl-NL')} antwoorden (${nl(B.aanloop.genoemdPct)}%).`, B.rapportUrl),
-      claim(`In de sector zorg en welzijn stond Aanloop AI in die editie op plaats ${B.aanloop.sectorZorgPlaats}.`, B.bronUrl),
       claim(`Plaats 1 in dezelfde editie was ${eerste.bureau}, met een index van ${nl(eerste.index)}.`, B.bronUrl),
       claim(`De index weegt AI-vermeldingen voor ${B.weging.vermeldingen}%, techniek voor ${B.weging.techniek}% en transparantie van het aanbod voor ${B.weging.aanbod}%.`, B.bronUrl),
       claim(`De index is gebaseerd op ${B.vragen} vragen aan ${B.engines} AI-engines (${B.antwoorden.toLocaleString('nl-NL')} antwoorden); de licentie is ${B.licentie}.`, B.bronUrl),
