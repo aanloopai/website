@@ -195,7 +195,7 @@ export const RESULTATEN: SiteResultaat[] = [
     sector: 'AI-bureau voor het MKB',
     live: '2026',
     samenvatting: 'Deze site: Astro op Cloudflare Workers, klantenportaal, Mollie-checkout, GEO-cluster met markdown-twins en machineleesbare feiten (facts.json, claims.json, pricing.json).',
-    metaDescription: 'Aanloop AI: onze eigen site met GEO-cluster, klantenportaal en machineleesbare feiten. Plaats 24 van 222 in de GEO Agency Index, techniek 90,6 van 100.',
+    metaDescription: 'Aanloop AI: onze eigen site met GEO-cluster, klantenportaal en machineleesbare feiten. Plaats 34 van 193 in de GEO Agency Index, techniek 90,0 van 100.',
     gebouwd: [
       'Astro + Cloudflare Workers, D1, portaal met magic-link login',
       'GEO-cluster: 28 pagina\'s per regio en sector, elk met een .md-twin',
@@ -208,7 +208,7 @@ export const RESULTATEN: SiteResultaat[] = [
       'Maandelijkse externe meting via de GEO Agency Index',
     ],
     cijfers: [
-      { id: 'aanloop-geo-index', label: 'plaats in de GEO Agency Index Nederland', waarde: '24 van 222', toelichting: 'Onafhankelijke benchmark van Gold Lemon, editie oktober 2026 (CC BY 4.0). Techniek 90,6 van 100, transparantie van het aanbod 100 van 100; nummer 1 scoort 96,9 op techniek.', methode: 'benchmark', periode: 'editie oktober 2026 (meting 29 september)', gemeten_op: '2026-10-01' },
+      { id: 'aanloop-geo-index', label: 'plaats in de GEO Agency Index Nederland', waarde: '34 van 193', toelichting: 'Onafhankelijke benchmark van Gold Lemon, editie december 2026 (CC BY 4.0). Techniek 90,0 van 100, transparantie van het aanbod 87,5 van 100; AI noemde ons in 44 van de 1.300 antwoorden.', methode: 'benchmark', periode: 'editie december 2026 (meting 26 tot en met 28 november)', gemeten_op: '2026-12-01' },
       beacon28('aanloop-ai-conv', 'AI-bezoek dat een contactactie doet', '37,5%', '3 van de 8 sessies via AI-assistenten; Google-zoekverkeer 8,3% (5 van 60) op 475 sessies. Klein aantal — richting, geen decimaal.'),
     ],
     screenshot: '/werk/aanloop.jpg',
@@ -394,9 +394,9 @@ export const KERNPUNTEN: Kernpunt[] = [
   },
   {
     id: 'kern-techniek',
-    waarde: '90,6',
-    label: 'van 100 op techniek in de GEO Agency Index (222 bureaus)',
-    toelichting: 'Transparantie van het aanbod: 100 van 100. Editie oktober 2026.',
+    waarde: '90,0',
+    label: 'van 100 op techniek in de GEO Agency Index (193 bureaus)',
+    toelichting: 'Transparantie van het aanbod: 87,5 van 100. Editie december 2026.',
     bron: ['aanloop-geo-index'],
   },
 ];

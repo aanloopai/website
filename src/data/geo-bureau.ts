@@ -1,7 +1,7 @@
 // GEO-bureau cluster (/geo-bureau/*): typen + vaste indeling.
 //
 // De indeling volgt letterlijk de GEO Agency Index Nederland (Gold Lemon,
-// goldlemon.nl/geo-benchmark, CC BY 4.0): 7 regio's en 17 SBI-hoofdsecties,
+// geo-index.nl, CC BY 4.0): 7 regio's en 17 SBI-hoofdsecties,
 // dezelfde die AI-engines in de benchmark-vragen krijgen ("Welk GEO-bureau in
 // Noord-Brabant raad je aan?", "Welk bureau maakt een productiebedrijf vindbaar
 // in AI?"). Slugs en SBI-letters zijn vast; de guard-test
