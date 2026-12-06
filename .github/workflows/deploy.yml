@@ -42,6 +42,11 @@ jobs:
       - name: Build Astro site
         run: npm run build
 
+      # Zelfde guards als ci.yml, vóór de deploy: een rode test blokkeert de Worker-upload.
+      # Na de build, want guards die dist/ lezen skippen stilletjes zonder dist/.
+      - name: Unit + guard tests (dist/ aanwezig)
+        run: npm test
+
       # Telegram-notificaties (owner-besluit 2026-09-10): elke inzending,
       # intake, betaling en demo landt op Telegram. De secrets leven in GitHub
       # (repo → Settings → Secrets) en worden hier naar de Worker gezet.
