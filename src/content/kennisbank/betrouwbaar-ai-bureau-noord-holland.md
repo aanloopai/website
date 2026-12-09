@@ -17,6 +17,14 @@ faq:
     a: "Dat hangt af van hoe het systeem is ingericht. Vraag welke gegevens worden opgeslagen, waar dat gebeurt en hoe lang. Een betrouwbare partner kan dit uitleggen en rekent op de AVG, zodat u weet dat gesprekken met uw klanten zorgvuldig worden behandeld."
   - q: "Hoe weet ik of een AI-bureau betrouwbaar is?"
     a: "Vraag om voorbeelden met gemeten resultaten, een heldere offerte en duidelijke afspraken over wie de gegevens beheert. Een bureau dat alleen beloftes geeft en geen cijfers laat zien, is geen betrouwbare keuze."
+  - q: "Welke vragen stel ik in een eerste gesprek met een AI-bureau?"
+    a: "Stel minimaal vier vragen: wat bouwt u precies, hoe meten we het resultaat, wie beheert het daarna en wat gebeurt er met onze gegevens? Een betrouwbaar bureau antwoordt hierop concreet en in gewone taal. Vraag ook wat is inbegrepen, wat extra kost en hoe u kunt opzeggen."
+  - q: "Wie is eigenaar van mijn website en klantgegevens na afloop?"
+    a: "Dat hoort u zelf te zijn, maar leg het vooraf schriftelijk vast. Het hangt af van de afspraken in de overeenkomst. Vraag daarom of u de website, teksten en klantcontacten kunt meenemen of laten exporteren als u stopt, zodat u niet afhankelijk blijft van één partij."
+  - q: "Hoe meet ik of een AI-bureau echt meer aanvragen oplevert?"
+    a: "Vergelijk het aantal aanvragen, gemiste telefoontjes en afspraken van vóór en na de start, over dezelfde periode. In de praktijk werkt een meetpaneel met cijfers per kanaal het best. Vraag ook om gemeten voorbeelden van andere klanten in plaats van alleen verwachtingen of schattingen."
+  - q: "Hoe zorg ik dat mijn bedrijf gevonden wordt in ChatGPT en Perplexity?"
+    a: "Zorg voor een website die concrete vragen van klanten direct beantwoordt, met duidelijke bedrijfsgegevens die overal hetzelfde zijn. AI-systemen citeren meestal pagina's met korte, feitelijke antwoorden. Een garantie op vermelding bestaat niet, dus vraag een bureau hoe het de vindbaarheid meet."
 ---
 
 Een aannemer in Zaanstad, een tandartspraktijk in Haarlem en een adviesbureau in Amsterdam-Zuid hebben vaak dezelfde zorg: er komt van alles op ons af over AI, maar wie kunnen we nu echt vertrouwen? Wie zoekt naar een betrouwbaar AI-bureau in Noord-Holland, wil meestal geen experiment. Men wil meer aanvragen, minder gemiste telefoontjes en een partner die uitlegt wat er gebeurt.
