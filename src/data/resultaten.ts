@@ -33,7 +33,7 @@ export interface Cijfer {
 export interface SiteResultaat {
   key:
     | 'keukeninbeeld' | 'alfa' | 'fth' | 'tripandtick' | 'aanloop' | 'zoekeen' | 'grynnstudio'
-    | 'allesinrenovatie' | '4menterprise' | 'pasfoto' | 'zorgadviesbureau';
+    | 'allesinrenovatie' | '4menterprise' | '4mstories' | 'pasfoto' | 'zorgadviesbureau';
   naam: string;
   host: string;
   url: string;
@@ -314,6 +314,33 @@ export const RESULTATEN: SiteResultaat[] = [
     cijfers: [],
     geenMeting: 'Holdingsite zonder aanvraagfunnel; contact loopt via de sites van de groepsbedrijven.',
     screenshot: '/werk/4menterprise.jpg',
+  },
+  {
+    key: '4mstories',
+    gepubliceerd: '2026-12-03',
+    naam: '4M Stories',
+    host: '4mstories.com',
+    url: 'https://www.4mstories.com/',
+    eigenaar: 'eigen',
+    eigenaarLabel: 'Eigen platform uit dezelfde groep',
+    sector: 'Catalogus van AI-dramaseries (internationaal)',
+    live: '2026-11-27',
+    samenvatting: 'Gratis catalogus van korte AI-dramaseries en AI-films in zeven talen. Ruim 5.000 titels van makers die zelf aangeven dat hun werk met AI is gemaakt; elke video speelt in de officiële speler van de maker, met naamsvermelding en link naar het kanaal.',
+    metaDescription: '4M Stories: gratis catalogus van AI-dramaseries in zeven talen, gebouwd door Aanloop AI. Ruim 5.000 titels, elk met eigen pagina, hreflang en sitemap.',
+    gebouwd: [
+      'Server-side gerenderde site als Worker op Cloudflare Pages, zonder database voor de catalogus',
+      'Zeven taalversies (EN, ES, PT, FR, DE, ID, TR) met wederzijdse hreflang, x-default en een canonical per pagina',
+      'Leesbare adressen per titel; elk oud adres stuurt met één 301 door via een vaste, alleen-aanvullen omleidingstabel',
+      'Overzichtspagina\'s per genre en thema, en sitemaps per taal met de best bekeken titels eerst',
+      'Afspeelbaarheid gecontroleerd via de officiële YouTube Data API: wat niet meer afspeelbaar is, gaat uit de catalogus',
+    ],
+    ai: [
+      'Titels vertaald naar zes talen met een taalmodel, opgeslagen in een vaste cache zodat een vertaling niet verschuift',
+      'Meta-descriptions uitsluitend uit catalogusfeiten (maker, speelduur, genre, thema): geen verzonnen plotsamenvattingen',
+      'Opname alleen als de maker zelf verklaart dat het werk met AI is gemaakt',
+    ],
+    cijfers: [],
+    geenMeting: 'Catalogus zonder aanvraagfunnel: er is geen formulier of contactactie om te tellen. Bereik volgt uit Search Console, niet uit de beacon.',
   },
   {
     key: 'pasfoto',
