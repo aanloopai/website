@@ -17,6 +17,14 @@ faq:
     a: "Begin bij het probleem dat u nu het meest tijd kost, meestal gemiste telefoontjes en terugkerende vragen. Een AI-telefoniste en een duidelijke website zijn een overzichtelijke eerste stap, waarvan u de resultaten direct kunt meten."
   - q: "Hoe zit het met het beroepsgeheim van de notaris bij AI?"
     a: "Volgens de KNB heeft de notaris een geheimhoudingsplicht en een verschoningsrecht. Zet daarom geen dossierinhoud in een AI-tool zonder te controleren wat de leverancier met die gegevens doet."
+  - q: "Moet een notariskantoor cliënten vertellen dat een AI-telefoniste de telefoon aanneemt?"
+    a: "Ja, bellers horen te weten dat ze met AI praten. De AVG vraagt transparantie over gegevensverwerking en de Europese AI-verordening kent een transparantieplicht voor systemen die met mensen communiceren. In de praktijk meldt de AI zich aan het begin van het gesprek en verwijst ze op verzoek door naar een medewerker."
+  - q: "Welke gegevens mag een AI-telefoniste bij een notariskantoor vastleggen?"
+    a: "Alleen de gegevens die nodig zijn om de vraag door te zetten, volgens het AVG-principe van dataminimalisatie. Denk aan naam, contactgegevens en het soort dienst, zoals een testament of koopakte. Dossierinhoud, BSN of financiële gegevens horen er in de praktijk niet in thuis. Leg dit vooraf schriftelijk vast."
+  - q: "Waar moet een verwerkersovereenkomst met een AI partner voor een notaris aan voldoen?"
+    a: "De overeenkomst moet voldoen aan artikel 28 van de AVG en schriftelijk zijn vastgelegd. Daarin staan minimaal het doel van de verwerking, de soorten gegevens, de beveiligingsmaatregelen en de inzet van subverwerkers. Let ook op waar de data wordt opgeslagen en hoe lang, bij voorkeur binnen de EU."
+  - q: "Hoe controleert een notariskantoor of een AI-telefoniste de juiste antwoorden geeft?"
+    a: "Door de AI vóór livegang te testen met echte vragen en daarna steekproefsgewijs gesprekken terug te luisteren. Een notaris beoordeelt of standaardantwoorden over bijvoorbeeld een koopakte of testament kloppen en geen juridisch advies bevatten. Werk de antwoorden bij als regels of werkwijze veranderen, anders verouderen ze."
 ---
 
 Een notariskantoor in Utrecht, een kantoor in Zwolle en een praktijk in Eindhoven hebben vaak dezelfde zorg: de telefoon staat nooit stil, cliënten willen snel antwoord en de tijd van de notaris en de medewerkers is schaars. Wie zoekt naar een AI implementatie partner voor het notariaat, wil meestal geen experiment, maar een oplossing die past bij een beroep waar zorgvuldigheid voorop staat.
