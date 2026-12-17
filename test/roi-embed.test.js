@@ -36,6 +36,17 @@ describe('inbedbare ROI-calculator', () => {
     expect(main).toContain('manualHours * 52 * aiTimeSaving * hourlyRate');
   });
 
+  it('inbedversie staat niet in de sitemap (noindex)', () => {
+    // De sitemap-bouwer moet de eigen robots-meta van een pagina zonder
+    // BaseLayout herkennen; zonder die regel kwam /embed/ in de sitemap (#316).
+    const src = read('scripts/build-sitemap.cjs');
+    const body = src.slice(src.indexOf('function isNoindex'), src.indexOf('function isNoindex') + 400);
+    const metaRule = body.match(/\|\| (\/<meta name="robots".*?\/i)\.test\(content\)/);
+    expect(metaRule).not.toBeNull();
+    const re = new RegExp(metaRule[1].slice(1, metaRule[1].lastIndexOf('/')), 'i');
+    expect(re.test(embed)).toBe(true);
+  });
+
   it('hoofdpagina biedt de inbedcode aan', () => {
     expect(main).toContain('data-embed-code');
     expect(main).toContain('src="https://aanloopai.nl/embed/roi-calculator/"');

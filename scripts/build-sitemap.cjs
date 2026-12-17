@@ -44,7 +44,9 @@ function isDynamicRoute(file) {
 }
 
 function isNoindex(content) {
-  return /<BaseLayout\b[^>]*?\bnoindex(?:=\{?true\}?)?(?:\s|>|\/)/.test(content);
+  // Pagina's zonder BaseLayout (bv. /embed/*) zetten de robots-meta zelf.
+  return /<BaseLayout\b[^>]*?\bnoindex(?:=\{?true\}?)?(?:\s|>|\/)/.test(content)
+    || /<meta name="robots" content="[^"]*noindex/i.test(content);
 }
 
 function priorityFor(url) {
