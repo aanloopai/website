@@ -106,7 +106,8 @@ describe('every generate_lead call site fires once, after a server ok-check', ()
     .filter((f) => f !== 'src/scripts/email-hint.js' && f !== 'src/layouts/BaseLayout.astro');
   it('the set of call-site files is the audited one (a new site must be added here consciously)', () => {
     expect(files.sort()).toEqual([
-      'src/components/Footer.astro', 'src/components/Header.astro', 'src/pages/aanvragen.astro',
+      'src/components/Footer.astro', 'src/components/Header.astro', 'src/components/WebsiteAanvraag.astro',
+      'src/pages/aanvragen.astro',
       'src/pages/ai-oplossing-matcher.astro', 'src/pages/ai-roi-calculator.astro', 'src/pages/ai-vindbaarheid/check.astro',
       'src/pages/contact.astro', 'src/pages/demo-aanvragen.astro', 'src/pages/demo-inplannen.astro',
       'src/pages/founding.astro', 'src/pages/gratis-ai-scan.astro', 'src/pages/kennisbank.astro',

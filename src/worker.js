@@ -112,6 +112,11 @@ const AUTORESPONSE_TEMPLATES = {
     intro: 'Bedankt voor uw aanmelding als leadpartner bij Aanloop AI.',
     body: 'We hebben uw branche, werkgebied en gewenste volume ontvangen. Binnen één werkdag bellen we u om de prijs per lead en de levering af te spreken. Geen abonnement, geen instapkosten: u betaalt pas per geleverde, geldige lead.',
   },
+  website: {
+    subject: 'Uw website-aanvraag is ontvangen — Aanloop AI',
+    intro: 'Bedankt voor uw website-aanvraag bij Aanloop AI.',
+    body: 'We hebben uw bedrijfsgegevens en het doel van de website ontvangen. Binnen één werkdag reageren we persoonlijk; binnen vijf werkdagen ontvangt u een voorstel met vaste prijs en een nulmeting van uw huidige vindbaarheid in Google en in AI-assistenten.',
+  },
   survey_ai_adoption: {
     subject: 'Bedankt voor uw deelname — AI-adoptie onderzoek MKB Nederland 2026',
     intro: 'Bedankt voor uw deelname aan ons AI-adoptie onderzoek 2026.',
@@ -839,6 +844,16 @@ async function handleSubmit(request, env) {
     const regio = (fields.regio || '').toString().trim();
     if (!bedrijf || !sector || !regio) {
       return jsonResponse({ success: false, message: 'Vul uw bedrijfsnaam, branche en werkgebied in.' }, 400);
+    }
+  }
+
+  // Website-aanvraag (WebsiteAanvraag.astro): zonder bedrijf en doel is het
+  // geen aanvraag maar ruis — verkopers-spam kwam eerder via vrije formulieren.
+  if (formType === 'website') {
+    const bedrijf = (fields.bedrijf || '').toString().trim();
+    const doel = (fields.doel || '').toString().trim();
+    if (!bedrijf || !doel) {
+      return jsonResponse({ success: false, message: 'Vul uw bedrijfsnaam in en kies wat de website moet opleveren.' }, 400);
     }
   }
 
