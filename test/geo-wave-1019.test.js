@@ -17,10 +17,14 @@ const PAGES = [
 ];
 
 describe('GEO-golf 2026-10-19', () => {
-  it.each(PAGES)('%s gebruikt AiAdoptieCbs en heeft dateModified 2026-10-19', (p) => {
+  // Een pagina die later inhoudelijk wijzigt, krijgt een latere dateModified
+  // (homepage 2026-12-17: website-positionering) — ouder dan de golf mag niet.
+  it.each(PAGES)('%s gebruikt AiAdoptieCbs en heeft dateModified 2026-10-19 of later', (p) => {
     const s = read(p);
     expect(s).toContain('<AiAdoptieCbs');
-    expect(s).toContain("dateModified: '2026-10-19'");
+    const m = s.match(/dateModified: '(\d{4}-\d{2}-\d{2})'/);
+    expect(m, 'dateModified ontbreekt').toBeTruthy();
+    expect(m[1] >= '2026-10-19').toBe(true);
   });
 
   it('component heeft >=2 externe bronlinks (CBS + Eurostat) en zichtbare datum', () => {
