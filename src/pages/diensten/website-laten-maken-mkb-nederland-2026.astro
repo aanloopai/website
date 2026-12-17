@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WebsiteAanvraag from '../../components/WebsiteAanvraag.astro';
+import { WEBSITE_BUNDEL } from '../../data/pricing';
+
+const euro = (n: number) => `€${n.toLocaleString('nl-NL')}`;
 
 const features = [
   'AI-ready architectuur — vanaf dag 1 koppelbaar aan Emma en chatbot-widgets',
@@ -49,6 +52,7 @@ const proces = [
 ];
 
 const faqItems = [
+  { question: 'Wat kost een website laten maken?', answer: `Dat hangt af van het aantal pagina's, het CMS en de koppelingen. Een losse website (Starter, Groei of Pro) krijgt een vaste prijs per offerte: geen uurtarief en geen meerwerk achteraf. Onze enige vaste publieke prijs is de AI-Website Bundel: ${euro(WEBSITE_BUNDEL.setup)} eenmalig en ${euro(WEBSITE_BUNDEL.maand)} per maand voor website, Emma AI-receptie, AI-vindbaarheid en meetpaneel. Via het formulier op deze pagina ontvangt u binnen één werkdag een reactie.` },
   { question: 'Hoe lang duurt een nieuwe website?', answer: 'Starter (10 paginas): 4-5 weken. Groei (30 paginas + CMS + blog): 6-8 weken. Pro (custom features + integraties): 10-14 weken. Wij werken in vaste sprints met wekelijkse demo-momenten — u ziet voortgang elke week, geen verrassingen.' },
   { question: 'Waarom is een AI-ready website belangrijk in 2026?', answer: 'Google AI Overviews, ChatGPT Search, Perplexity en Gemini citeren websites op basis van structured data, Speakable markup en authority-signalen. Een traditionele "mooie website" zonder AI-ready architectuur wordt in AI-zoekresultaten niet getoond. Wij bouwen vanaf dag 1 voor zowel klassieke SEO als AI-citatie (GEO).' },
   { question: 'Wat is het verschil met een traditioneel webbureau?', answer: 'Traditionele bureaus leveren een mooie website, maar AI-koppeling (chatbot, voice, lead-qualifier) komt achteraf met losse facturen. Wij bouwen direct AI-ready: Emma kunt u op launch-dag activeren, de architectuur ondersteunt het al. U voorkomt dubbel werk bij latere AI-integratie en heeft 1 partner ipv 2.' },
@@ -91,8 +95,8 @@ const speakableSchema = {
 ---
 
 <BaseLayout
-  title="Website Laten Maken MKB Nederland 2026 — AI-ready Webdesign"
-  description="Website laten maken voor Nederlandse MKB. AI-ready architectuur, Schema.org + Speakable, Core Web Vitals groen, AVG-compliant, WCAG 2.2 AA."
+  title="Website laten maken: kosten en vaste prijs (MKB 2026)"
+  description={`Wat kost een website laten maken? Vaste prijs per offerte, geen uurtarief. Complete AI-Website Bundel: ${euro(WEBSITE_BUNDEL.setup)} eenmalig en ${euro(WEBSITE_BUNDEL.maand)} per maand.`}
   schema={[serviceSchema, speakableSchema]}
   faqSchema={faqItems}
 >
@@ -104,7 +108,7 @@ const speakableSchema = {
           <span class="eyebrow">Diensten · Website &amp; Webshop</span>
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tighter text-navy text-balance leading-[1.05] reveal reveal-delay-1">
-          Website laten maken die AI-ready is — niet later, vanaf dag 1.
+          Website laten maken: wat kost het, en wat levert het op?
         </h1>
         <p class="mt-6 text-lg lg:text-xl text-slate-600 leading-relaxed text-pretty reveal reveal-delay-2">
           De meeste webbureaus leveren in 2026 nog steeds websites zonder AI-architectuur, zonder Speakable schema voor AI Overviews en zonder plug-in-slots voor chatbot of voice-assistent. Aanloop AI bouwt websites die per direct koppelbaar zijn aan Emma (AI-telefonist), Emma (WhatsApp) en chatbot-widgets — én die door ChatGPT, Gemini en Google AI Overviews worden geciteerd. Wat dat oplevert, meten we op onze eigen sites en publiceren we op /resultaten/. Maandtarief en setup op aanvraag, live binnen 4-8 weken; als bundel met Emma en AI-vindbaarheid: €4.500 eenmalig en €1.000 per maand.

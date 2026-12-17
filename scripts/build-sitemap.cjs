@@ -90,6 +90,18 @@ let isShallow = false;
 try {
   isShallow = execSync('git rev-parse --is-shallow-repository', { cwd: ROOT, encoding: 'utf8' }).trim() === 'true';
 } catch (_) { /* geen git: gitDateByFile blijft leeg */ }
+// Cloudflare Workers Builds (de build die live gaat) kloont ondiep. Daardoor bleef de live
+// sitemap op de gecommitte lastmod-waarden staan, kwam hij nooit overeen met de GitHub-build
+// (volledige historie) en sloeg de IndexNow-stap elke deploy over (gemeten 2026-12-17: 6 van 6).
+// Haal de historie daarom alsnog op; lukt dat niet, dan geldt de bestaande fallback.
+if (isShallow) {
+  try {
+    execSync('git fetch --unshallow --quiet', {
+      cwd: ROOT, stdio: 'ignore', timeout: 90000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+    });
+    isShallow = execSync('git rev-parse --is-shallow-repository', { cwd: ROOT, encoding: 'utf8' }).trim() === 'true';
+  } catch (_) { /* geen netwerk of geen rechten: fallback hieronder */ }
+}
 if (isShallow) console.warn('lastmod: shallow clone - git-historie genegeerd, bestaande sitemapwaarden blijven staan.');
 try {
   if (isShallow) throw new Error('shallow clone');

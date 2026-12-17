@@ -100,4 +100,20 @@ describe('website-aanvraag: /api/submit', () => {
     expect(insert).toBeTruthy();
     expect(insert.args).toContain('website');
   });
+
+  // 2026-12-17: de bewijspagina's (prijzen, werk, resultaten) leiden ook naar het formulier,
+  // en de losse-websitepagina bedient de prijsvraag ("website laten maken kosten", 590/mnd
+  // zoekvolume NL, OpenSEO gemeten 2026-12-17) in plaats van met de bundelpagina te concurreren.
+  it('prijzen, werk en resultaten leiden naar het aanvraagformulier', () => {
+    for (const p of ['src/pages/tarieven.astro', 'src/pages/werk/index.astro', 'src/pages/resultaten.astro']) {
+      expect(read(p), p).toContain(`href="${ANKER}"`);
+    }
+  });
+
+  it('losse-websitepagina beantwoordt de prijsvraag zonder verzonnen bedragen', () => {
+    const src = read('src/pages/diensten/website-laten-maken-mkb-nederland-2026.astro');
+    expect(src).toMatch(/title="Website laten maken: kosten/);
+    expect(src).toContain("question: 'Wat kost een website laten maken?'");
+    expect(src).toContain('euro(WEBSITE_BUNDEL.setup)');
+  });
 });
