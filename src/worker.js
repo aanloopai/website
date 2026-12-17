@@ -220,6 +220,8 @@ function cacheControlFor(pathname) {
   return 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800';
 }
 
+const EMBED_PREFIX = '/embed/';
+
 function applySecurityHeaders(response, pathname) {
   const headers = new Headers(response.headers);
   // Vangnet, geen override: sinds run_worker_first (wrangler.toml) draait de
@@ -231,6 +233,14 @@ function applySecurityHeaders(response, pathname) {
     if (!headers.has(k)) headers.set(k, v);
   }
   if (!headers.has('cache-control')) headers.set('cache-control', cacheControlFor(pathname));
+  // /embed/* is bedoeld om op andere sites in een <iframe> te staan. Alleen
+  // daar vervalt het framing-verbod; die pagina's hebben geen formulier,
+  // login of sessie, dus er valt niets te clickjacken.
+  if (pathname.startsWith(EMBED_PREFIX)) {
+    headers.delete('x-frame-options');
+    const csp = headers.get('content-security-policy');
+    if (csp) headers.set('content-security-policy', csp.replace("frame-ancestors 'none'", 'frame-ancestors *'));
+  }
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
