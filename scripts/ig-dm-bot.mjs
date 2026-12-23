@@ -9,11 +9,18 @@
 //   IG_WEBHOOK_VERIFY_TOKEN  — random string, must match Meta-app webhook config
 //   IG_APP_SECRET            — Meta App secret for X-Hub-Signature-256 verification
 //
+// Reacties met een trefwoord (alle merken): scripts/ig-comment-poller.mjs +
+// marketing/instagram/ig-accounts.json. Deze webhook doet DM's en mentions van
+// @aanloop.ai.
+//
 // Env (optional):
+//   IG_TOKEN_KIB / _ALFA / _FTH  — Instagram-login token per extra account
+//   ACCOUNTS_PATH            — default marketing/instagram/ig-accounts.json
+//   POLLER_STATE             — default data/ig-comment-poller.json
+//   POLL_MS                  — default 120000; 0 = pollen uit
 //   PORT                     — default 3030
 //   TEMPLATES_PATH           — default marketing/instagram/dm-templates.json
 //   REPLIED_DB               — default data/ig-dm-replied.json
-//   COMMENT_KEYWORDS         — default "BILGI,INFO,AUDIT,DEMO"
 //   REPLY_DELAY_MS           — default 7000 (anti-spam)
 //   DRY_RUN                  — '1' = log events only, no API calls
 
@@ -22,6 +29,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { CommentPoller } from "./ig-comment-poller.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(__filename), "..");
@@ -38,27 +46,32 @@ const TEMPLATES_PATH = path.resolve(
 const REPLIED_DB = path.resolve(
   process.env.REPLIED_DB || path.join(REPO_ROOT, "data", "ig-dm-replied.json"),
 );
-const KEYWORDS = (process.env.COMMENT_KEYWORDS || "BILGI,INFO,AUDIT,DEMO,HORECA,ZORG,PROMPT,AVG,EMMA,FOUNDER,CIJFERS,AIDUUR,MARCO,WHATSAPP,ACCOUNTANCY,PRAKTIJK,NOJAAR,BOUW,HANDOVER,LOGISTIEK,KENNISBANK,RETRO,FAALMODES")
-  .split(",")
-  .map((k) => k.trim().toUpperCase())
-  .filter(Boolean);
+const ACCOUNTS_PATH = path.resolve(
+  process.env.ACCOUNTS_PATH ||
+    path.join(REPO_ROOT, "marketing", "instagram", "ig-accounts.json"),
+);
+const POLLER_STATE = path.resolve(
+  process.env.POLLER_STATE || path.join(REPO_ROOT, "data", "ig-comment-poller.json"),
+);
+const POLL_MS = parseInt(process.env.POLL_MS || "120000", 10);
 const REPLY_DELAY_MS = parseInt(process.env.REPLY_DELAY_MS || "7000", 10);
 const DRY = process.env.DRY_RUN === "1";
-const GRAPH = "https://graph.instagram.com/v19.0";
+const GRAPH = "https://graph.instagram.com/v23.0";
 
-let templates = { welcome: [], comment: [], mention: [] };
+let templates = { welcome: [], mention: [] };
 let replied = { senders: {} };
+let poller = null;
 
 async function loadTemplates() {
   const raw = await fs.readFile(TEMPLATES_PATH, "utf8");
   templates = JSON.parse(raw);
-  for (const key of ["welcome", "comment", "mention"]) {
+  for (const key of ["welcome", "mention"]) {
     if (!Array.isArray(templates[key]) || templates[key].length === 0) {
       throw new Error(`Templates: '${key}' must be non-empty array`);
     }
   }
   console.log(
-    `Templates loaded: welcome=${templates.welcome.length} comment=${templates.comment.length} mention=${templates.mention.length}`,
+    `Templates loaded: welcome=${templates.welcome.length} mention=${templates.mention.length}`,
   );
 }
 
@@ -93,13 +106,7 @@ function alreadyRepliedRecent(senderId, windowMs) {
   return Date.now() - ts < windowMs;
 }
 
-function pickTemplate(kind, keyword) {
-  // Wave 5+: prefer keyword-specific dm_assets[KEYWORD] when comment matched a
-  // known keyword. Falls back to generic kind ('welcome'/'comment'/'mention').
-  if (keyword && templates.dm_assets && Array.isArray(templates.dm_assets[keyword]) && templates.dm_assets[keyword].length > 0) {
-    const arr = templates.dm_assets[keyword];
-    return arr[Math.floor(Math.random() * arr.length)];
-  }
+function pickTemplate(kind) {
   const arr = templates[kind];
   return arr[Math.floor(Math.random() * arr.length)];
 }
@@ -152,10 +159,6 @@ async function sendDM(recipientIgsid, text) {
   });
 }
 
-async function replyComment(commentId, text) {
-  return graphPost(`/${commentId}/replies`, { message: text });
-}
-
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
@@ -175,29 +178,6 @@ async function handleMessage(event) {
   replied.senders[senderId] = Date.now();
   await persistReplied();
   console.log(`DM sent to ${senderId} (welcome)`);
-}
-
-async function handleComment(value) {
-  const commentId = value.id;
-  const fromId = value.from?.id;
-  const text = (value.text || "").toUpperCase();
-  if (!commentId || !fromId) return;
-  if (fromId === IG_USER_ID) return;
-  const hit = KEYWORDS.find((k) => text.includes(k));
-  if (!hit) return;
-  if (alreadyRepliedRecent(`c:${commentId}`, 24 * 3600 * 1000)) return;
-  const dmText = pickTemplate("comment", hit);
-  await sleep(REPLY_DELAY_MS);
-  try {
-    await sendDM(fromId, dmText);
-    await replyComment(commentId, "Stuurde je net een DM 📩");
-    replied.senders[`c:${commentId}`] = Date.now();
-    replied.senders[fromId] = Date.now();
-    await persistReplied();
-    console.log(`Comment ${commentId} keyword '${hit}' → DM + reply`);
-  } catch (e) {
-    console.error(`Comment-handler failed: ${e.message}`);
-  }
 }
 
 async function handleMention(value) {
@@ -229,7 +209,8 @@ async function processEntry(entry) {
   if (Array.isArray(entry.changes)) {
     for (const change of entry.changes) {
       try {
-        if (change.field === "comments") await handleComment(change.value || {});
+        // Komt er ooit Advanced Access, dan versnelt de webhook alleen het pollen.
+        if (change.field === "comments") await poller?.pollAll();
         else if (change.field === "mentions") await handleMention(change.value || {});
         else if (change.field === "story_mention") await handleMention(change.value || {});
       } catch (e) {
@@ -297,7 +278,13 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "GET" && req.url === "/health") {
       res.writeHead(200, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ ok: true, replied: Object.keys(replied.senders).length }));
+      res.end(
+        JSON.stringify({
+          ok: true,
+          replied: Object.keys(replied.senders).length,
+          comments: poller ? poller.health() : null,
+        }),
+      );
       return;
     }
 
@@ -327,9 +314,17 @@ async function main() {
   }
   await loadTemplates();
   await loadReplied();
+  const { accounts } = JSON.parse(await fs.readFile(ACCOUNTS_PATH, "utf8"));
+  poller = new CommentPoller({ accounts, env: process.env, statePath: POLLER_STATE, dry: DRY });
+  await poller.load();
   server.listen(PORT, "0.0.0.0", () => {
-    console.log(`IG-DM bot listening on :${PORT} (dry=${DRY}, keywords=${KEYWORDS.join(",")})`);
+    console.log(`IG-DM bot listening on :${PORT} (dry=${DRY}, wacht op token: ${poller.skipped.join(",") || "geen"})`);
   });
+  if (POLL_MS > 0) {
+    const tick = () => poller.pollAll().catch((e) => console.error(`poll: ${e.message}`));
+    tick();
+    setInterval(tick, POLL_MS);
+  }
 }
 
 main().catch((e) => {
