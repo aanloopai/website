@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { CommentPoller, keywordIn, selectComments, MAX_TRIES } from '../scripts/ig-comment-poller.mjs';
+import { CommentPoller, keywordIn, selectComments, MAX_TRIES, DEAD_TOKEN_WAIT_MS } from '../scripts/ig-comment-poller.mjs';
 
 const T0 = Date.parse('2026-12-24T10:00:00Z');
 const MIN = 60_000;
@@ -91,6 +91,27 @@ describe('poller', () => {
     const q = await make({ IG_TOKEN_KIB: 'handmatig' });
     await q.pollAll();
     expect(calls.at(-1).auth).toBe('Bearer handmatig');
+  });
+});
+
+describe('ongeldig token', () => {
+  it('wacht na code 190 en laat andere accounts doorlopen', async () => {
+    let tries = 0;
+    const f = async (url, opt) => {
+      if (opt.headers.Authorization === 'Bearer dood') {
+        tries++;
+        return { ok: false, status: 401, json: async () => ({ error: { code: 190, message: 'dood' } }) };
+      }
+      return fakeFetch(url, opt);
+    };
+    const p = new CommentPoller({ accounts: cfg.accounts, env: { IG_TOKEN_KIB: 'tok', IG_PAGE_ACCESS_TOKEN: 'dood' }, statePath: path.join(dir, 's.json'), fetchFn: f, now: () => clock, log: quiet });
+    await p.load();
+    await p.pollAll(); await p.pollAll();
+    expect(tries).toBe(1);
+    expect(p.health().active.kib.ok).toBe(true);
+    clock += DEAD_TOKEN_WAIT_MS + 1;
+    await p.pollAll();
+    expect(tries).toBe(2);
   });
 });
 
