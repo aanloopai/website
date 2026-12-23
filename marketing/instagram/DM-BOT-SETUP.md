@@ -3,7 +3,7 @@
 Automatische antwoorden op Instagram.
 
 - **Reactie met trefwoord** (alle merken) → DM met link + kort openbaar antwoord.
-  De bot haalt reacties zelf elke 2 minuten op (`scripts/ig-comment-poller.mjs`),
+  De bot haalt reacties zelf elke 15 seconden op (`scripts/ig-comment-poller.mjs`),
   want Meta stuurt comment-webhooks alleen naar apps met Advanced Access.
   Trefwoorden en teksten: `marketing/instagram/ig-accounts.json`.
 - **DM of story-mention bij @aanloop.ai** → welkomstbericht via de webhook.

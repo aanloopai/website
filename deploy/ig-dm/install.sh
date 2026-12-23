@@ -77,7 +77,7 @@ TEMPLATES_PATH=${APP_HOME}/marketing/instagram/dm-templates.json
 REPLIED_DB=${APP_HOME}/data/ig-dm-replied.json
 ACCOUNTS_PATH=${APP_HOME}/marketing/instagram/ig-accounts.json
 POLLER_STATE=${APP_HOME}/data/ig-comment-poller.json
-POLL_MS=120000
+POLL_MS=15000
 REPLY_DELAY_MS=7000
 ENVEOF
 chown root:$APP_USER "$ENV_FILE"
