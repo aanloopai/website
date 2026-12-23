@@ -1,10 +1,18 @@
 # Instagram DM Auto-Reply Bot — Setup
 
-Otomatik DM-bot voor @aanloop.ai. Triggers:
+Automatische antwoorden op Instagram.
 
-- **DM ontvangen** → welkom-bericht (NL) + aanloopai.nl/ig CTA
-- **Comment met keyword** (`BILGI`, `INFO`, `AUDIT`, `DEMO`) → DM + comment-reply
-- **Story-mention** → bedank-DM
+- **Reactie met trefwoord** (alle merken) → DM met link + kort openbaar antwoord.
+  De bot haalt reacties zelf elke 2 minuten op (`scripts/ig-comment-poller.mjs`),
+  want Meta stuurt comment-webhooks alleen naar apps met Advanced Access.
+  Trefwoorden en teksten: `marketing/instagram/ig-accounts.json`.
+- **DM of story-mention bij @aanloop.ai** → welkomstbericht via de webhook.
+
+**Merk aanzetten:** Meta-app → Instagram → API setup with Instagram login →
+account toevoegen → token genereren → als GitHub-secret opslaan
+(`IG_TOKEN_KIB`, `IG_TOKEN_ALFA` of `IG_TOKEN_FTH`) → workflow *IG DM Bot Deploy*
+starten. Zonder token staat dat merk uit. De bot ververst de tokens wekelijks zelf.
+Status per merk: `https://ig-dm.aanloopai.nl/health`.
 
 Stack: Node 20 + Meta Graph API v19.0 + systemd + nginx + Let's Encrypt. Host: Hetzner `ubuntu-4gb-nbg1-1` (178.104.100.94). Domein: `ig-dm.aanloopai.nl` (Cloudflare proxy aan).
 

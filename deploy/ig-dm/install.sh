@@ -32,8 +32,16 @@ require IG_WEBHOOK_VERIFY_TOKEN
 require IG_APP_SECRET
 
 echo "==> apt install prerequisites"
-apt-get update -y
-apt-get install -y curl ca-certificates gnupg nginx certbot python3-certbot-nginx
+# Alleen installeren wat ontbreekt: deze host draait ook andere diensten, een
+# deploy mag nginx niet ongemerkt upgraden.
+missing=()
+for pkg in curl ca-certificates gnupg nginx certbot python3-certbot-nginx; do
+  dpkg -s "$pkg" >/dev/null 2>&1 || missing+=("$pkg")
+done
+if (( ${#missing[@]} )); then
+  apt-get update -y
+  apt-get install -y "${missing[@]}"
+fi
 
 if ! command -v node >/dev/null 2>&1 || [[ "$(node -v | cut -d. -f1)" < "v20" ]]; then
   echo "==> install Node 20"
@@ -50,16 +58,26 @@ echo "==> prepare $APP_HOME"
 mkdir -p "$APP_HOME"/{scripts,marketing/instagram,data}
 chown -R "$APP_USER:$APP_USER" "$APP_HOME"
 
+# In de web-UI geplakte secrets bevatten geregeld een newline of spatie.
+for var in IG_TOKEN_KIB IG_TOKEN_ALFA IG_TOKEN_FTH; do
+  printf -v "$var" '%s' "$(printf '%s' "${!var:-}" | tr -d '[:space:]')"
+done
+
 echo "==> write env file (mode 0640)"
 cat >"$ENV_FILE" <<ENVEOF
 IG_PAGE_ACCESS_TOKEN=${IG_PAGE_ACCESS_TOKEN}
 IG_USER_ID=${IG_USER_ID}
 IG_WEBHOOK_VERIFY_TOKEN=${IG_WEBHOOK_VERIFY_TOKEN}
 IG_APP_SECRET=${IG_APP_SECRET}
+IG_TOKEN_KIB=${IG_TOKEN_KIB:-}
+IG_TOKEN_ALFA=${IG_TOKEN_ALFA:-}
+IG_TOKEN_FTH=${IG_TOKEN_FTH:-}
 PORT=3030
 TEMPLATES_PATH=${APP_HOME}/marketing/instagram/dm-templates.json
 REPLIED_DB=${APP_HOME}/data/ig-dm-replied.json
-COMMENT_KEYWORDS=BILGI,INFO,AUDIT,DEMO
+ACCOUNTS_PATH=${APP_HOME}/marketing/instagram/ig-accounts.json
+POLLER_STATE=${APP_HOME}/data/ig-comment-poller.json
+POLL_MS=120000
 REPLY_DELAY_MS=7000
 ENVEOF
 chown root:$APP_USER "$ENV_FILE"
@@ -98,7 +116,7 @@ echo "==> install full nginx vhost (with SSL)"
 install -m 0644 "$REPO_DEPLOY_DIR/nginx.conf" /etc/nginx/sites-available/${DOMAIN}
 ln -sf /etc/nginx/sites-available/${DOMAIN} /etc/nginx/sites-enabled/${DOMAIN}
 nginx -t
-systemctl restart nginx
+systemctl reload nginx || systemctl restart nginx
 
 echo "==> install npm dependencies"
 cd "$APP_HOME"
