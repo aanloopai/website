@@ -17,7 +17,7 @@
 //   IG_TOKEN_KIB / _ALFA / _FTH  — Instagram-login token per extra account
 //   ACCOUNTS_PATH            — default marketing/instagram/ig-accounts.json
 //   POLLER_STATE             — default data/ig-comment-poller.json
-//   POLL_MS                  — default 120000; 0 = pollen uit
+//   POLL_MS                  — default 15000; 0 = pollen uit
 //   PORT                     — default 3030
 //   TEMPLATES_PATH           — default marketing/instagram/dm-templates.json
 //   REPLIED_DB               — default data/ig-dm-replied.json
@@ -53,7 +53,7 @@ const ACCOUNTS_PATH = path.resolve(
 const POLLER_STATE = path.resolve(
   process.env.POLLER_STATE || path.join(REPO_ROOT, "data", "ig-comment-poller.json"),
 );
-const POLL_MS = parseInt(process.env.POLL_MS || "120000", 10);
+const POLL_MS = parseInt(process.env.POLL_MS || "15000", 10);
 const REPLY_DELAY_MS = parseInt(process.env.REPLY_DELAY_MS || "7000", 10);
 const DRY = process.env.DRY_RUN === "1";
 const GRAPH = "https://graph.instagram.com/v23.0";
