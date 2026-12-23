@@ -1,10 +1,10 @@
 # Algemene Voorwaarden AanloopAI
 
-**Versie 1.0 — geldig vanaf 9 oktober 2026**
+**Versie 1.1 — geldig vanaf 23 december 2026**
 
 AanloopAI is een handelsnaam van Mustafa Dogan, gevestigd aan de Blokfluit 31, 3068 KZ Rotterdam, ingeschreven bij de Kamer van Koophandel onder nummer 88606902, btw-identificatienummer NL004672676B48, e-mail m.dogan@aanloopai.nl.
 
-Deze voorwaarden bestaan uit een **Algemeen deel** (artikel 1 t/m 20) dat op alle diensten van toepassing is, en drie **modules** die gelden voor zover de betreffende dienst is overeengekomen: **Module A — Websites en ontwikkeling**, **Module B — Beheer en doorlopende diensten**, **Module C — Leads**. Bij strijdigheid gaat een module voor op het Algemeen deel, en gaat de Overeenkomst voor op beide.
+Deze voorwaarden bestaan uit een **Algemeen deel** (artikel 1 t/m 20) dat op alle diensten van toepassing is, en drie **modules** die gelden voor zover de betreffende dienst is overeengekomen: **Module A — Websites en ontwikkeling**, **Module B — Beheer & marketing en doorlopende diensten**, **Module C — Leads**. Bij strijdigheid gaat een module voor op het Algemeen deel, en gaat de Overeenkomst voor op beide.
 
 ---
 
@@ -58,7 +58,7 @@ Deze voorwaarden bestaan uit een **Algemeen deel** (artikel 1 t/m 20) dat op all
 
 4.1 Alle prijzen zijn in euro's en exclusief btw en andere heffingen van overheidswege.
 
-4.2 Prijzen voor doorlopende diensten mag AanloopAI eenmaal per kalenderjaar aanpassen. Een verhoging wordt ten minste één maand vooraf Schriftelijk aangekondigd. Bedraagt de verhoging meer dan 10%, dan mag Opdrachtgever de betreffende dienst tegen de ingangsdatum opzeggen.
+4.2 Voor doorlopende diensten geldt de prijsregeling van de betreffende module. Voor Beheer & marketing is dat artikel B2.
 
 4.3 Werkzaamheden buiten de overeengekomen omvang (meerwerk) worden pas uitgevoerd na Schriftelijk akkoord van Opdrachtgever en worden gefactureerd tegen het dan geldende uurtarief van AanloopAI, tenzij een vaste prijs is afgesproken. Het ontstaan van meerwerk is voor Opdrachtgever nooit grond voor opzegging of ontbinding.
 
@@ -74,7 +74,7 @@ Deze voorwaarden bestaan uit een **Algemeen deel** (artikel 1 t/m 20) dat op all
 
 5.5 Bij overschrijding van de betaaltermijn is Opdrachtgever zonder ingebrekestelling in verzuim en is vanaf de vervaldag de wettelijke handelsrente (artikel 6:119a BW) verschuldigd. Daarnaast is Opdrachtgever de buitengerechtelijke incassokosten verschuldigd conform het Besluit vergoeding voor buitengerechtelijke incassokosten, met een minimum van € 40.
 
-5.6 Zolang Opdrachtgever in verzuim is, mag AanloopAI de uitvoering van alle Overeenkomsten met Opdrachtgever opschorten, waaronder het leveren van Leads, het beheer en de hosting, zonder tot enige schadevergoeding gehouden te zijn.
+5.6 Zolang Opdrachtgever in verzuim is, mag AanloopAI de uitvoering van de Overeenkomst opschorten. Voor Beheer & marketing en hosting gebeurt dat in de stappen van artikel B11. Het leveren van Leads mag AanloopAI direct opschorten.
 
 5.7 Bezwaren tegen een factuur worden binnen 14 dagen na factuurdatum Schriftelijk en gemotiveerd gemeld. Daarna geldt de factuur als aanvaard. Een bezwaar schort de betalingsverplichting niet op.
 
@@ -186,7 +186,7 @@ Deze voorwaarden bestaan uit een **Algemeen deel** (artikel 1 t/m 20) dat op all
 
 16.1 Een Overeenkomst voor een eenmalig project eindigt met de oplevering en volledige betaling. Opdrachtgever kan een eenmalig project niet tussentijds opzeggen; wil hij toch stoppen, dan blijven de tot dan verrichte werkzaamheden en de lopende fase volledig verschuldigd.
 
-16.2 Doorlopende diensten worden aangegaan voor onbepaalde tijd en zijn door beide partijen Schriftelijk opzegbaar tegen het einde van een kalendermaand, met inachtneming van een opzegtermijn van één kalendermaand.
+16.2 Voor doorlopende diensten gelden de looptijd en de opzegregels van de betreffende module. Voor Beheer & marketing zijn dat de artikelen B3 tot en met B10. Voor andere doorlopende diensten geldt, als niets anders is afgesproken, dat zij voor onbepaalde tijd zijn aangegaan en dat ieder van partijen Schriftelijk kan opzeggen tegen het einde van een kalendermaand met een opzegtermijn van één kalendermaand.
 
 16.3 Ieder van partijen mag de Overeenkomst met onmiddellijke ingang Schriftelijk ontbinden als de ander (a) in staat van faillissement wordt verklaard of surseance van betaling aanvraagt, (b) zijn onderneming staakt of liquideert, of (c) na deugdelijke ingebrekestelling een essentiële verplichting niet nakomt.
 
@@ -204,7 +204,7 @@ Deze voorwaarden bestaan uit een **Algemeen deel** (artikel 1 t/m 20) dat op all
 
 18.1 AanloopAI mag deze voorwaarden wijzigen. Wijzigingen worden ten minste één maand vóór inwerkingtreding Schriftelijk of via het Portaal aangekondigd.
 
-18.2 Accepteert Opdrachtgever een wijziging die zijn positie wezenlijk verslechtert niet, dan mag hij de doorlopende diensten tegen de ingangsdatum van de wijziging opzeggen.
+18.2 Verslechtert een wijziging de positie van Opdrachtgever wezenlijk, dan kan hij daartegen bezwaar maken. Voor Beheer & marketing geldt artikel B9.4. Andere doorlopende diensten mag hij opzeggen tegen de datum waarop de wijziging ingaat.
 
 18.3 Op een eenmalig project blijft de versie van toepassing die gold bij totstandkoming van die Overeenkomst.
 
@@ -236,7 +236,7 @@ A1.3 Standaard wordt één ontwerpronde met één correctieronde geleverd. Extra
 
 A2.1 Het domein staat op naam van Opdrachtgever. AanloopAI koppelt het domein en beheert DNS en hosting op basis van de door Opdrachtgever verleende toegang.
 
-A2.2 Hosting is inbegrepen zolang een beheerovereenkomst (Module B) loopt. Zonder beheerovereenkomst draagt AanloopAI de website na oplevering over aan een hostingomgeving van Opdrachtgever, of levert hosting tegen een apart overeengekomen tarief.
+A2.2 Hosting is inbegrepen zolang een beheerovereenkomst (Module B) loopt. Zonder beheerovereenkomst draagt AanloopAI de website na oplevering over aan een hostingomgeving van Opdrachtgever, of levert hosting tegen een apart overeengekomen tarief. Eindigt Beheer & marketing, dan geldt artikel B4.7.
 
 A2.3 AanloopAI streeft naar een beschikbaarheid van 99,5% per maand, gemeten over de door AanloopAI beheerde omgeving en met uitzondering van aangekondigd onderhoud en storingen bij derden.
 
@@ -252,29 +252,146 @@ A4.1 AanloopAI levert een concept-privacyverklaring en cookiebeleid voor de webs
 
 ---
 
-## MODULE B — BEHEER EN DOORLOPENDE DIENSTEN
+## MODULE B — BEHEER & MARKETING EN DOORLOPENDE DIENSTEN
 
 ### Artikel B1 — Inhoud
 
-B1.1 Beheer omvat de in de Overeenkomst vermelde doorlopende werkzaamheden gericht op het laten groeien van de leadstroom van de website, zoals zoekmachineoptimalisatie, het toevoegen van lokale en inhoudelijke pagina's, conversieverbeteringen, beheer van het Google Bedrijfsprofiel, geautomatiseerde reviewverzoeken, maandrapportage, hosting, back-ups, updates en technisch onderhoud.
+B1.1 Beheer & marketing (hierna ook: Beheer) omvat de in de Overeenkomst vermelde doorlopende werkzaamheden gericht op het laten groeien van de leadstroom van de website, zoals zoekmachineoptimalisatie, het toevoegen van lokale en inhoudelijke pagina's, conversieverbeteringen, beheer van het Google Bedrijfsprofiel, geautomatiseerde reviewverzoeken, maandrapportage, hosting, back-ups, updates en technisch onderhoud.
 
 B1.2 AanloopAI bepaalt op basis van de cijfers welke werkzaamheden in een maand prioriteit krijgen en legt dit vast in de maandrapportage.
 
 B1.3 **AanloopAI voert geen betaalde advertentiecampagnes uit (zoals Google Ads of Meta Ads), beheert geen advertentiebudgetten en adviseert daar niet over.**
 
-### Artikel B2 — Looptijd en facturatie
+### Artikel B2 — Prijzen en betaling
 
-B2.1 Beheer gaat in bij livegang van de website of op de in de Overeenkomst genoemde datum, wordt aangegaan voor onbepaalde tijd en wordt maandelijks vooraf gefactureerd.
+B2.1 De website kost eenmalig € 5.000 exclusief btw, tenzij in de Overeenkomst een ander bedrag staat. De website wordt gefactureerd in de fasen van artikel 5.1.
 
-B2.2 Opzegging geschiedt conform artikel 16.2.
+B2.2 Beheer & marketing kost € 1.000 exclusief btw per maand, tenzij in de Overeenkomst een ander bedrag staat. AanloopAI factureert dit bedrag maandelijks vooraf, op de eerste dag van elke Contractmaand. De betaaltermijn is 14 dagen na factuurdatum.
 
-B2.3 Werkzaamheden buiten de omvang van B1.1, zoals nieuwe functionaliteit, herontwerp of campagnepagina's buiten het plan, zijn meerwerk.
+B2.3 Tijdens een lopende periode (de Startperiode, de Eerste looptijd of een Verlengingsperiode) verandert de maandprijs niet.
 
-### Artikel B3 — Toegangen en gegevens
+B2.4 AanloopAI mag de maandprijs bij het begin van een Verlengingsperiode aanpassen aan de stijging van de consumentenprijsindex (CPI, alle bestedingen) van het CBS over het voorgaande kalenderjaar. AanloopAI vermeldt de nieuwe prijs in de verlengingsherinnering van artikel B8. Staat er geen nieuwe prijs in de herinnering, dan blijft de prijs in de Verlengingsperiode gelijk.
 
-B3.1 Opdrachtgever houdt de verleende toegangen (artikel 7.3) in stand voor de duur van het beheer. Intrekking van toegang ontslaat AanloopAI van de daarvan afhankelijke verplichtingen zonder dat de vergoeding vervalt.
+B2.5 Een andere prijswijziging dan de indexering van B2.4 geldt alleen als partijen die Schriftelijk afspreken.
 
-B3.2 Rapportages en analysegegevens blijven voor Opdrachtgever beschikbaar tot 30 dagen na het einde van het beheer.
+### Artikel B3 — Looptijd
+
+B3.1 Beheer & marketing begint op de dag waarop de website live gaat, of op de datum die in de Overeenkomst staat (de **Startdatum**). AanloopAI bevestigt de Startdatum Schriftelijk.
+
+B3.2 Een **Contractmaand** loopt van de dag van de maand waarop de Startdatum valt tot en met de dag ervoor in de volgende maand. Bestaat die dag in een maand niet, dan eindigt de Contractmaand op de laatste dag van die maand.
+
+B3.3 De looptijd bestaat uit:
+(a) de **Startperiode**: de eerste drie Contractmaanden;
+(b) de **Eerste looptijd**: twaalf Contractmaanden vanaf de Startdatum. De Startperiode telt hierin mee;
+(c) daarna telkens een **Verlengingsperiode** van twaalf Contractmaanden.
+
+B3.4 De laatste dag van de Eerste looptijd of van een Verlengingsperiode heet de **Einddatum**.
+
+B3.5 Voorbeeld. Is de Startdatum 15 maart 2027, dan eindigt de Startperiode op 14 juni 2027 en de Eerste looptijd op 14 maart 2028.
+
+### Artikel B4 — Opzegging in de eerste drie maanden
+
+B4.1 In de Startperiode mag Opdrachtgever Beheer & marketing opzeggen zonder reden te geven.
+
+B4.2 Opdrachtgever zegt Schriftelijk op: per e-mail aan m.dogan@aanloopai.nl of via het Portaal. De opzegging is op tijd als AanloopAI haar uiterlijk op de laatste dag van de Startperiode heeft ontvangen. AanloopAI bevestigt de ontvangst binnen twee werkdagen.
+
+B4.3 Beheer & marketing eindigt dan op de laatste dag van de Contractmaand waarin AanloopAI de opzegging heeft ontvangen.
+
+B4.4 Opdrachtgever betaalt de maandbedragen tot en met die Contractmaand. Daarna is hij voor Beheer & marketing niets meer verschuldigd. AanloopAI betaalt een al gefactureerde lopende Contractmaand niet terug.
+
+B4.5 De opzegging raakt de website niet. De prijs van de website blijft volledig verschuldigd volgens de afgesproken fasen.
+
+B4.6 Na volledige betaling van de website houdt Opdrachtgever de website en de rechten daarop zoals bepaald in artikel 9.2 en 9.3. Pagina's en teksten die AanloopAI tijdens Beheer & marketing aan de website heeft toegevoegd en waarvoor de betreffende Contractmaand is betaald, horen daarbij.
+
+B4.7 De hosting door AanloopAI stopt met het einde van Beheer & marketing. AanloopAI draagt de website binnen 30 dagen over naar een hostingomgeving van Opdrachtgever (artikel 16.5), tenzij partijen hosting tegen een apart tarief afspreken. Diensten die op systemen van AanloopAI draaien, zoals geautomatiseerde reviewverzoeken, rapportages en AI-agents, stoppen op dezelfde dag.
+
+B4.8 Zolang de website niet volledig is betaald, gaan de rechten niet over en hoeft AanloopAI de website niet over te dragen.
+
+### Artikel B5 — Vaste looptijd van twaalf maanden
+
+B5.1 Zegt Opdrachtgever in de Startperiode niet op, dan loopt Beheer & marketing door tot het einde van de Eerste looptijd: twaalf maanden na de Startdatum.
+
+B5.2 Na de Startperiode kan Opdrachtgever Beheer & marketing niet tussentijds opzeggen. Partijen wijken hiermee uitdrukkelijk af van artikel 7:408 lid 1 BW.
+
+B5.3 Ook AanloopAI kan na de Startperiode niet tussentijds opzeggen. De mogelijkheid om te ontbinden op grond van artikel 16.3 blijft voor beide partijen bestaan.
+
+### Artikel B6 — Stilzwijgende verlenging
+
+B6.1 Na de Eerste looptijd wordt Beheer & marketing automatisch verlengd met een Verlengingsperiode van twaalf maanden, en daarna telkens opnieuw met twaalf maanden, tenzij een van partijen op tijd heeft opgezegd (artikel B7).
+
+B6.2 Bij verlenging is Opdrachtgever de maandprijs verschuldigd voor de hele Verlengingsperiode van twaalf maanden. AanloopAI blijft dit bedrag maandelijks vooraf factureren. Tijdens een Verlengingsperiode kan geen van partijen tussentijds opzeggen; artikel B5.2 en B5.3 gelden ook dan.
+
+
+### Artikel B7 — Opzegtermijn
+
+B7.1 Wie niet wil verlengen, zegt Schriftelijk op tegen de Einddatum. De opzegging is op tijd als de andere partij haar uiterlijk **één maand** vóór de Einddatum heeft ontvangen.
+
+B7.2 Voor AanloopAI geldt dezelfde termijn als voor Opdrachtgever.
+
+B7.3 Opdrachtgever zegt op per e-mail aan m.dogan@aanloopai.nl of via het Portaal. Een aangetekende brief is niet nodig. AanloopAI bevestigt de ontvangst binnen twee werkdagen en noemt daarbij de datum waarop Beheer & marketing eindigt.
+
+B7.4 Komt een opzegging te laat binnen, dan geldt zij als opzegging tegen de eerstvolgende Einddatum waartegen nog wel op tijd is opgezegd.
+
+B7.5 Voorbeeld. Eindigt de Eerste looptijd op 14 maart 2028, dan moet de opzegging uiterlijk op 14 februari 2028 binnen zijn.
+
+### Artikel B8 — Verlengingsherinnering
+
+B8.1 AanloopAI stuurt Opdrachtgever ongeveer 60 dagen vóór elke Einddatum een e-mail met de Einddatum, de laatste dag waarop kan worden opgezegd en de maandprijs voor de volgende periode.
+
+B8.2 AanloopAI stuurt de herinnering aan het e-mailadres van de contactpersoon uit de Overeenkomst. Opdrachtgever geeft een wijziging van dat adres tijdig door.
+
+B8.3 De herinnering is een service van AanloopAI. De looptijd, de verlenging en de opzegtermijn volgen uit de Overeenkomst en gelden ook als de herinnering Opdrachtgever niet heeft bereikt.
+
+### Artikel B9 — Wijzigingen en bezwaar
+
+B9.1 Wil Opdrachtgever voor de volgende periode een ander pakket of een andere omvang, dan meldt hij dat Schriftelijk vóór het einde van de opzegtermijn van artikel B7. Wat partijen afspreken, geldt vanaf de eerste dag van de nieuwe periode.
+
+B9.2 Een verzoek om wijziging is geen opzegging. Opdrachtgever kan in zijn verzoek vermelden dat hij opzegt als partijen het niet eens worden; dan geldt het verzoek ook als opzegging.
+
+B9.3 Worden partijen het niet vóór de Einddatum eens en heeft Opdrachtgever niet opgezegd, dan wordt Beheer & marketing ongewijzigd verlengd.
+
+B9.4 Wijzigt AanloopAI deze voorwaarden of de inhoud van Beheer & marketing in het nadeel van Opdrachtgever, dan kan Opdrachtgever binnen 30 dagen na de aankondiging Schriftelijk bezwaar maken. Voor hem blijft dan tot de Einddatum de oude regeling gelden. De wijziging gaat voor hem pas in bij een verlenging, en alleen als zij uiterlijk in de verlengingsherinnering is aangekondigd.
+
+B9.5 Bezwaar tegen een factuur maakt Opdrachtgever volgens artikel 5.7.
+
+### Artikel B10 — Tussentijdse beëindiging en gevolgen
+
+B10.1 Eindigt Beheer & marketing na de Startperiode en vóór de Einddatum doordat AanloopAI de Overeenkomst ontbindt wegens een tekortkoming van Opdrachtgever, of op grond van artikel 16.3 onder a of b, dan geldt het volgende.
+
+
+B10.2 Opdrachtgever betaalt als vaste vergoeding voor gederfde inkomsten de helft van de maandbedragen over de resterende maanden tot de Einddatum, met een maximum van zes maandbedragen. Daarmee is de schade van AanloopAI door het voortijdige einde afgedaan. Openstaande facturen over de periode tot het einde blijven daarnaast volledig verschuldigd.
+
+B10.3 Opdrachtgever is over de resterende maanden niets verschuldigd als Beheer & marketing eindigt door een tekortkoming van AanloopAI, door overmacht (artikel 15.2) of door een opzegging in de Startperiode.
+
+B10.4 Opdrachtgever kan AanloopAI Schriftelijk vragen Beheer & marketing eerder te laten eindigen. Gaat AanloopAI akkoord, dan eindigt Beheer & marketing op de afgesproken datum tegen betaling van de vergoeding van B10.2.
+
+B10.5 Stopt Opdrachtgever aantoonbaar met zijn onderneming (uitschrijving uit het handelsregister), dan kan hij opzeggen tegen het einde van een Contractmaand met een opzegtermijn van één maand. Hij betaalt dan naast de maandbedragen tot die datum een vergoeding van drie maandbedragen, of het lagere bedrag van de resterende maanden.
+
+B10.6 Bij ieder einde gelden artikel B4.6 tot en met B4.8 voor de website, de hosting en de rechten.
+
+### Artikel B11 — Opschorting bij niet-betaling
+
+B11.1 Betaalt Opdrachtgever een factuur niet binnen de betaaltermijn, dan stuurt AanloopAI een herinnering met een termijn van zeven dagen.
+
+B11.2 Blijft betaling ook dan uit, dan mag AanloopAI de werkzaamheden van Beheer & marketing opschorten: er worden geen nieuwe pagina's, verbeteringen en rapportages meer geleverd. De website blijft in deze fase bereikbaar.
+
+B11.3 Staat een factuur 30 dagen na de vervaldag nog open, dan mag AanloopAI ook de hosting en de overige diensten opschorten en de website offline halen. AanloopAI kondigt dit ten minste zeven dagen vooraf Schriftelijk aan.
+
+B11.4 Opschorting verlengt de looptijd niet en verlaagt het maandbedrag niet. Binnen twee werkdagen na ontvangst van het volledige openstaande bedrag hervat AanloopAI de dienstverlening.
+
+B11.5 Staat een factuur 60 dagen na de vervaldag nog open, dan mag AanloopAI de Overeenkomst voor Beheer & marketing ontbinden. Artikel B10 is dan van toepassing.
+
+B11.6 Artikel 5.5 (rente en incassokosten) blijft gelden.
+
+### Artikel B12 — Meerwerk
+
+B12.1 Werkzaamheden buiten de omvang van B1.1, zoals nieuwe functionaliteit, herontwerp of campagnepagina's buiten het plan, zijn meerwerk.
+
+### Artikel B13 — Toegangen en gegevens
+
+B13.1 Opdrachtgever houdt de verleende toegangen (artikel 7.3) in stand voor de duur van het beheer. Intrekking van toegang ontslaat AanloopAI van de daarvan afhankelijke verplichtingen zonder dat de vergoeding vervalt.
+
+B13.2 Rapportages en analysegegevens blijven voor Opdrachtgever beschikbaar tot 30 dagen na het einde van het beheer.
 
 ---
 

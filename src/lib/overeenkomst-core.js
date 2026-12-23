@@ -3,6 +3,7 @@ import { randomId, sha256Hex } from './auth.js';
 import { wordCount } from './markdown-lite.js';
 import { SCHEMA_STATEMENTS, SCHEMA_ALTERS } from './overeenkomst-schema.js';
 import { TEMPLATE_SEED } from './overeenkomst-templates-seed.js';
+import { TEMPLATE_SEED_V1_1 } from './overeenkomst-templates-seed-v1-1.js';
 
 export { sha256Hex };
 
@@ -257,6 +258,18 @@ export async function ensurePortaalSchema(env) {
         await db.batch(TEMPLATE_SEED.map((t) => db.prepare(
           'INSERT OR IGNORE INTO agr_templates (id, slug, version, title, body_markdown, effective_from, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
         ).bind(t.id, t.slug, t.version, t.title, t.body, 1760000000000, 1760000000000)));
+      }
+      // v1.1 (looptijd/verlenging Beheer & marketing) komt naast v1.0 te staan: nieuwe
+      // overeenkomsten pakken de nieuwste versie, getekende blijven naar hun eigen rij wijzen.
+      // De id's zijn vaste constanten uit de gegenereerde seed (alleen [a-z0-9_]), geen invoer.
+      const v11Ids = TEMPLATE_SEED_V1_1.map((t) => t.id).filter((id) => /^[a-z0-9_]+$/.test(id));
+      const v11 = await db.prepare(
+        `SELECT count(*) AS n FROM agr_templates WHERE id IN (${v11Ids.map((id) => `'${id}'`).join(',')})`,
+      ).first();
+      if (!v11 || v11.n < TEMPLATE_SEED_V1_1.length) {
+        await db.batch(TEMPLATE_SEED_V1_1.map((t) => db.prepare(
+          'INSERT OR IGNORE INTO agr_templates (id, slug, version, title, body_markdown, effective_from, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        ).bind(t.id, t.slug, t.version, t.title, t.body, t.created_at, t.created_at)));
       }
     })().catch((err) => { schemaReady = null; throw err; });
   }
