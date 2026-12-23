@@ -142,9 +142,10 @@ describe('ensurePortaalSchema', () => {
     const { db, calls } = makeDb({ count: 0 });
     await ensurePortaalSchema({ PORTAL_DB: db });
     await ensurePortaalSchema({ PORTAL_DB: db });
-    expect(calls.batches).toHaveLength(2);
+    // schema + v1.0-seed (3 sjablonen) + v1.1-seed (overeenkomst en algemene voorwaarden)
+    expect(calls.batches).toHaveLength(3);
     expect(calls.batches[0].every((x) => x.startsWith('CREATE '))).toBe(true);
-    expect(calls.inserts).toBe(3);
+    expect(calls.inserts).toBe(5);
   });
 
   it('seedt niet als er al sjablonen zijn', async () => {

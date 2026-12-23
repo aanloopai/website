@@ -27,11 +27,11 @@ Betaling: {{betaling_fasen}}. Betaaltermijn {{betaaltermijn_dagen}} dagen.
 
 Optie cinematic 3D-beleving ({{prijs_optie_3d}} excl. btw): gekozen = **{{optie_3d_gekozen}}**.
 
-## 3. Beheer & groei — {{prijs_beheer_maand}} per maand excl. btw
+## 3. Beheer & marketing — {{prijs_beheer_maand}} per maand excl. btw
 
-Doorlopend werk om de leadstroom van de site maand na maand te laten groeien: zoekmachineoptimalisatie, nieuwe lokale en inhoudelijke pagina's, conversieverbeteringen op basis van de cijfers, Google Business Profile, geautomatiseerde reviewvraag na montage, maandrapportage, hosting en onderhoud.
+Doorlopend werk om de leadstroom van de site maand na maand te laten groeien: zoekmachineoptimalisatie, nieuwe lokale en inhoudelijke pagina's, conversieverbeteringen op basis van de cijfers, Google Business Profile, geautomatiseerde reviewvraag na montage, maandrapportage, hosting en onderhoud. AanloopAI voert geen betaalde advertenties uit, beheert geen advertentiebudget en adviseert daar niet over.
 
-Start: bij livegang. Maandelijks vooraf gefactureerd. Maandelijks opzegbaar met een opzegtermijn van één kalendermaand. AanloopAI voert geen betaalde advertenties uit en beheert geen advertentiebudget.
+Start: bij livegang. Maandelijks vooraf gefactureerd, betaaltermijn {{betaaltermijn_dagen}} dagen. De looptijd, de opzegging en de verlenging staan in artikel 9 van deze overeenkomst, direct boven de ondertekening.
 
 ## 4. Leads — {{prijs_lead}} per lead excl. btw
 
@@ -51,12 +51,16 @@ Opdrachtgever levert de in het portaal genoemde bestanden en gegevens aan (logo,
 
 ## 7. Eigendom
 
-Na volledige betaling van artikel 2 gaan de site, de teksten en de broncode van de site over op Opdrachtgever. Generieke componenten, tooling en het leadplatform van AanloopAI blijven eigendom van AanloopAI (zie Algemene Voorwaarden artikel 9).
+Na volledige betaling van artikel 2 gaan de site, de teksten en de broncode van de site over op Opdrachtgever. Generieke componenten, tooling en het leadplatform van AanloopAI blijven eigendom van AanloopAI (zie Algemene Voorwaarden artikel 9). Stopt Opdrachtgever met Beheer & marketing, dan houdt hij de volledig betaalde site; de hosting door AanloopAI eindigt dan en AanloopAI draagt de site binnen 30 dagen over (Algemene Voorwaarden artikel B4.6 tot en met B4.8).
 
 ## 8. Contact en akkoorden
 
 Wekelijkse update via WhatsApp. Akkoorden worden gegeven door {{klant_contact_naam}}; dagelijks aanspreekpunt is {{klant_dagelijks_contact}}.
 
-## 9. Ondertekening
+## 9. Looptijd en verlenging van Beheer & marketing
+
+Beheer & marketing kost {{prijs_beheer_maand}} per maand excl. btw en wordt maandelijks vooraf gefactureerd. De eerste drie maanden na de start kunt u stoppen: een e-mail aan m.dogan@aanloopai.nl of een bericht via het portaal, uiterlijk op de laatste dag van de derde maand, is genoeg. U betaalt dan tot het einde van de maand waarin u opzegt en houdt de website die u heeft betaald. Zegt u in die drie maanden niet op, dan loopt de overeenkomst door tot twaalf maanden na de start en kunt u in die tijd niet tussentijds opzeggen. Daarna wordt zij telkens automatisch met twaalf maanden verlengd, tenzij u uiterlijk één maand voor het einde van de lopende periode opzegt; bij verlenging bent u het maandbedrag voor de hele nieuwe periode van twaalf maanden verschuldigd. Ongeveer 60 dagen voor het einde van elke periode sturen wij u een herinnering met de einddatum en de laatste opzegdag. De volledige regeling staat in Module B van de Algemene Voorwaarden (artikel B2 tot en met B11).
+
+## 10. Ondertekening
 
 Deze overeenkomst wordt digitaal ondertekend via het klantenportaal van AanloopAI (artikel 11 van de Algemene Voorwaarden). De ondertekeningspagina met audit trail maakt deel uit van deze overeenkomst. Namens AanloopAI is deze overeenkomst vooraf ondertekend door Mustafa Dogan.
