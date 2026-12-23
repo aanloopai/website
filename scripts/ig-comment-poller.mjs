@@ -18,6 +18,9 @@ const DAY = 24 * 3600 * 1000;
 export const MAX_AGE_MS = 6.5 * DAY;
 export const MAX_TRIES = 3;
 const REFRESH_MS = 7 * DAY;
+// Ongeldig token (code 190): niet elke ronde opnieuw proberen. Een nieuw token
+// komt via een deploy, en die herstart de bot.
+export const DEAD_TOKEN_WAIT_MS = 6 * 3600 * 1000;
 const FULL_SCAN_MS = 3600 * 1000;
 const MEDIA_LIMIT = 25;
 
@@ -206,10 +209,12 @@ export class CommentPoller {
     this.busy = true;
     try {
       for (const a of this.accounts) {
+        if ((this.status[a.key].retryAt || 0) > this.now()) continue;
         try {
           await this.pollAccount(a);
         } catch (e) {
           Object.assign(this.status[a.key], { ok: false, error: e.message });
+          if (e.code === 190) this.status[a.key].retryAt = this.now() + DEAD_TOKEN_WAIT_MS;
           this.log.error(`[${a.key}] poll mislukt: ${e.message}`);
         }
       }
