@@ -452,7 +452,7 @@ describe('formatOrderSubmitTelegram', () => {
     expect(text).toContain('Branche: Logistiek / distributiecentra, Transport & vervoer');
     expect(text).toContain('Werkgebied: Rotterdam · Tot 50 km');
     expect(text).toContain('Volume: 5–10/maand');
-    expect(text).toContain(`${SITE_ORIGIN}/admin/aanvragen?order=ord_1`);
+    expect(text).toContain(`https://admin.4menterprise.nl/admin/aanvragen?order=ord_1`);
     expect(text).not.toMatch(/@example\.com|0612345678|NL000000000B01|Jan — eigenaar/);
   });
 

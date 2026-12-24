@@ -244,7 +244,7 @@ Geef het resultaat terug als STRICT JSON in exact dit formaat, zonder markdown-c
 
 async function stuurSignaalTelegram(env, prospect, samenvatting) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
-  const text = `🔥 Signaal: ${prospect.bedrijfsnaam} — ${samenvatting}\nhttps://aanloopai.nl/admin/prospect?id=${prospect.id}`;
+  const text = `🔥 Signaal: ${prospect.bedrijfsnaam} — ${samenvatting}\nhttps://admin.4menterprise.nl/admin/prospect?id=${prospect.id}`;
   await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

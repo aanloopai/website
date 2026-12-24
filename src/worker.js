@@ -475,7 +475,7 @@ async function handleIntake(request, env) {
     `${name} <${email}>`,
     company ? `Bedrijf: ${company}` : null,
     phone ? `Tel: ${phone}` : null,
-    `→ aanloopai.nl/admin/aanvragen (intake ${id})`,
+    `→ admin.4menterprise.nl/admin/aanvragen (intake ${id})`,
   ].filter(Boolean).join('\n'));
 
   // Best-effort forward. Never blocks the success response below — the row is
@@ -1305,8 +1305,8 @@ async function notifyOutreachFollowups(env) {
     }
 
     const text = conceptCount === null
-      ? `📋 Outreach: ${n} follow-up(s) vandaag — aanloopai.nl/admin/outreach`
-      : `📋 Outreach: ${n} follow-up(s) vandaag, ${conceptCount} concept(en) klaargezet — aanloopai.nl/admin/outreach`;
+      ? `📋 Outreach: ${n} follow-up(s) vandaag — admin.4menterprise.nl/admin/outreach`
+      : `📋 Outreach: ${n} follow-up(s) vandaag, ${conceptCount} concept(en) klaargezet — admin.4menterprise.nl/admin/outreach`;
 
     await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: 'POST',

@@ -534,7 +534,7 @@ async function onPaid(env, payment, subId, orderId) {
     orderId ? `Order: ${orderId}` : null,
     subId ? `Abonnement: ${subId}` : null,
     payment?.id ? `Mollie: ${payment.id}` : null,
-    `→ aanloopai.nl/admin/klanten`,
+    `→ admin.4menterprise.nl/admin/klanten`,
   ].filter(Boolean).join('\n'));
   // Captured BEFORE the transition below mutates the DB (not this local
   // object) — this is the same "first payment of the subscription" branch

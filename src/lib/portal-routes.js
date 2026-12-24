@@ -1007,7 +1007,7 @@ export function formatOrderSubmitTelegram({ bedrijf, productKey, tier, orderId, 
     if (basis || straal) lines.push(`Werkgebied: ${[basis, straal].filter(Boolean).join(' · ').slice(0, 120)}`);
     if (volume) lines.push(`Volume: ${volume.slice(0, 60)}/maand`);
   }
-  lines.push(`→ ${SITE_ORIGIN}/admin/aanvragen?order=${encodeURIComponent(orderId)}`);
+  lines.push(`→ https://admin.4menterprise.nl/admin/aanvragen?order=${encodeURIComponent(orderId)}`);
   return lines.join('\n');
 }
 
