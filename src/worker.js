@@ -1321,6 +1321,19 @@ async function notifyOutreachFollowups(env) {
   }
 }
 
+export const ADMIN_HOST = 'admin.4menterprise.nl';
+
+export function adminHostRedirect(request, url) {
+  if (url.hostname !== 'aanloopai.nl') return null;
+  if (request.method !== 'GET' && request.method !== 'HEAD') return null;
+  if (url.pathname !== '/admin' && !url.pathname.startsWith('/admin/')) return null;
+  if (request.headers.get('x-admin-host') === ADMIN_HOST) return null;
+  return new Response(null, {
+    status: 302,
+    headers: { Location: `https://${ADMIN_HOST}${url.pathname}${url.search}`, 'Cache-Control': 'no-store' },
+  });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -1346,6 +1359,15 @@ export default {
         },
       });
     }
+
+    // De admin staat op admin.4menterprise.nl. Wie een admin-pagina nog
+    // rechtstreeks op aanloopai.nl opent, wordt daarheen doorgestuurd. De
+    // nginx-proxy van het nieuwe adres haalt dezelfde pagina's hier op en
+    // zet X-Admin-Host, zodat dat verzoek niet opnieuw wordt doorgestuurd.
+    // Geen beveiliging (die zit in de sessie), alleen een verwijzing.
+    // Alleen pagina's: /api/admin/* blijft ongemoeid.
+    const adminRedirect = adminHostRedirect(request, url);
+    if (adminRedirect) return adminRedirect;
 
     // Owner-eis 2026-10-28: nergens op de site een telefoonnummer; vragen
     // lopen via formulier of e-mail. De oude /whatsapp-route (externe links,
