@@ -109,11 +109,16 @@ export async function recordOwnLead(env, { leadId, form, landing, referrer, utm 
 export async function listLedger(env, url) {
   if (!env.PORTAL_DB) return json({ ok: false, error: 'no_db' }, 503);
   const site = (url.searchParams.get('site') || '').toLowerCase();
-  const cols = 'site, lead_id, form, landing, ts, status, received_at, answered_at';
+  // Bron-kolommen (referrer/utm) erbij voor de statistiek op /admin/leadgen —
+  // nog steeds alleen metadata, geen persoonsgegevens. `limit` is er voor dat
+  // overzicht (alle leads, tot 2000); zonder limit blijft het de laatste 100.
+  const cols = 'site, lead_id, form, landing, referrer_host, utm_source, utm_medium, utm_campaign, ts, status, received_at, answered_at';
+  const lim = Number(url.searchParams.get('limit'));
+  const limit = Number.isFinite(lim) && lim > 0 ? Math.min(2000, Math.floor(lim)) : 100;
   try {
     const q = LEDGER_SITES.includes(site)
-      ? env.PORTAL_DB.prepare(`SELECT ${cols} FROM leads_all WHERE site = ? ORDER BY received_at DESC LIMIT 100`).bind(site)
-      : env.PORTAL_DB.prepare(`SELECT ${cols} FROM leads_all ORDER BY received_at DESC LIMIT 100`);
+      ? env.PORTAL_DB.prepare(`SELECT ${cols} FROM leads_all WHERE site = ? ORDER BY received_at DESC LIMIT ${limit}`).bind(site)
+      : env.PORTAL_DB.prepare(`SELECT ${cols} FROM leads_all ORDER BY received_at DESC LIMIT ${limit}`);
     return json({ ok: true, leads: (await q.all()).results || [] });
   } catch (err) {
     console.error('[ledger] list failed:', err?.message || err);
