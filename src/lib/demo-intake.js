@@ -211,7 +211,7 @@ export function formatIntakeTelegram(lead, answers) {
     lead.bedrijf ? `Bedrijf: ${lead.bedrijf}` : null,
     lead.telefoon ? `Tel: ${lead.telefoon}` : null,
     ...summarizeIntake(answers),
-    `→ aanloopai.nl/admin/aanvragen (lead ${lead.id})`,
+    `→ admin.4menterprise.nl/admin/aanvragen (lead ${lead.id})`,
   ].filter(Boolean).join('\n');
 }
 
@@ -276,7 +276,7 @@ export async function handleDemoIntake(request, env, { sendMailFn } = {}) {
 
   await notifyTelegram(env, formatIntakeTelegram(lead, check.answers));
   await alertStaff(env, `Demo-intake beantwoord — ${lead.bedrijf || lead.naam || lead.email}`,
-    `${lead.naam || '-'} <${lead.email}>${lead.telefoon ? ` · ${lead.telefoon}` : ''}\n\n${summarizeIntake(check.answers).join('\n')}\n\n→ ${SITE_ORIGIN}/admin/aanvragen (lead ${lead.id})`);
+    `${lead.naam || '-'} <${lead.email}>${lead.telefoon ? ` · ${lead.telefoon}` : ''}\n\n${summarizeIntake(check.answers).join('\n')}\n\n→ https://admin.4menterprise.nl/admin/aanvragen (lead ${lead.id})`);
   if (sendMailFn) {
     try {
       const firstName = (lead.naam || '').split(' ')[0] || 'daar';

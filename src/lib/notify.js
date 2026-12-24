@@ -120,6 +120,6 @@ export function formatSubmitTelegram({ formType, fields = {}, userEmail, fullNam
     seen.add(label);
     lines.push(`${label}: ${String(v).trim().slice(0, 300)}`);
   }
-  lines.push(`→ aanloopai.nl/admin/aanvragen${leadId ? ` (lead ${leadId})` : ''}`);
+  lines.push(`→ admin.4menterprise.nl/admin/aanvragen${leadId ? ` (lead ${leadId})` : ''}`);
   return lines.join('\n');
 }
