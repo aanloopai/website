@@ -1,14 +1,74 @@
 ---
-// Admin panel — Leadgen. Toont leads + prospects van partner-sites (keukeninbeeld.nl
-// e.a.) per sector. Data: /api/admin/leadgen/leads, /api/admin/leadgen/prospects.
+// Admin panel — Leadgen.
+// Bovenaan: alle leads van alle sites uit het lead-ledger (/api/admin/ledger),
+// te filteren per site, met statistiek (aantallen, per formulier, per bron, per
+// week). Het ledger bevat alleen metadata — geen naam/telefoon/e-mail; die
+// staan in het systeem van de site zelf.
+// Daaronder: de volledige keukeninbeeld-leads + prospects (verkoop aan partners).
+// Data: /api/admin/leadgen/leads, /api/admin/leadgen/prospects.
 import AdminLayout from '../../layouts/AdminLayout.astro';
 ---
 
 <AdminLayout title="Leadgen" active="leadgen">
   <h1 class="page-title">Leadgen</h1>
-  <p class="page-sub">Leads en prospects per sector — verkoop aan partners.</p>
+  <p class="page-sub">Alle leads van alle sites — filter per site, met statistiek.</p>
 
-  <div id="l-sectors" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+  <!-- ── Alle sites (lead-ledger) ─────────────────────────────────────────── -->
+  <div id="s-chips" class="s-chips mt-6"></div>
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="kpi"><div class="kpi-label">Leads totaal</div><div class="kpi-value" id="s-totaal">—</div><div class="kpi-hint" id="s-totaal-hint"></div></div>
+    <div class="kpi"><div class="kpi-label">Laatste 7 dagen</div><div class="kpi-value" id="s-7d">—</div><div class="kpi-hint" id="s-7d-hint"></div></div>
+    <div class="kpi"><div class="kpi-label">Laatste 30 dagen</div><div class="kpi-value" id="s-30d">—</div><div class="kpi-hint" id="s-30d-hint"></div></div>
+    <div class="kpi"><div class="kpi-label">Nog niet als beantwoord gemarkeerd</div><div class="kpi-value" id="s-open">—</div><div class="kpi-hint" id="s-open-hint"></div></div>
+  </div>
+
+  <div class="mt-6 grid gap-4 lg:grid-cols-2">
+    <section class="pcard" id="s-persite-card">
+      <div class="pcard-h">Per site</div>
+      <div style="overflow-x:auto"><table class="ptable">
+        <thead><tr><th>Site</th><th class="num">Totaal</th><th class="num">7 dgn</th><th class="num">30 dgn</th><th>Laatste lead</th><th class="num">Open</th></tr></thead>
+        <tbody id="s-persite"></tbody>
+      </table></div>
+    </section>
+    <section class="pcard">
+      <div class="pcard-h">Per week <span class="s-sub">laatste 8 weken</span></div>
+      <div class="pcard-b" id="s-week"></div>
+    </section>
+    <section class="pcard">
+      <div class="pcard-h">Per formulier</div>
+      <div class="pcard-b" id="s-form"></div>
+    </section>
+    <section class="pcard">
+      <div class="pcard-h">Per bron <span class="s-sub">waar de bezoeker vandaan kwam</span></div>
+      <div class="pcard-b" id="s-bron"></div>
+    </section>
+  </div>
+
+  <section class="pcard mt-6">
+    <div class="pcard-h"><span id="s-tabel-titel">Leads — alle sites</span>
+      <span class="s-sub" id="s-tabel-sub"></span></div>
+    <div id="s-tablewrap" style="overflow-x:auto">
+      <table class="ptable">
+        <thead><tr>
+          <th>Datum</th><th>Site</th><th>Formulier</th><th>Landingspagina</th><th>Bron</th><th>Beantwoord</th>
+        </tr></thead>
+        <tbody id="s-rows"><tr><td colspan="6"><span class="pskel inline-block h-5 w-40"></span></td></tr></tbody>
+      </table>
+    </div>
+    <div id="s-empty" class="empty hidden">
+      <p class="empty-title">Geen leads voor deze site</p>
+      <p class="empty-text" id="s-empty-text">Het ledger loopt sinds 17 november 2026.</p>
+    </div>
+    <div class="pcard-b" style="text-align:center"><button id="s-meer" class="pbtn pbtn--subtle pbtn--sm hidden">Toon meer</button></div>
+  </section>
+  <p class="s-note">Dit overzicht komt uit het lead-ledger: per lead alleen site, formulier, pagina, bron en tijd — geen naam,
+    telefoon of e-mail. De gegevens van de lead zelf staan bij de site (keukeninbeeld hieronder; AanloopAI onder Aanvragen).</p>
+
+  <!-- ── Keuken in Beeld: volledige leads + verkoop ──────────────────────── -->
+  <div id="kib-blok">
+  <h2 class="s-h2 mt-8">Keuken in Beeld — leads en verkoop</h2>
+  <div id="l-sectors" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
 
   <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <div class="kpi"><div class="kpi-label">Leads totaal</div><div class="kpi-value" id="k-leads-totaal"><span class="pskel inline-block h-7 w-10"></span></div></div>
@@ -61,6 +121,27 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
       <p class="empty-text">Prospects uit de outreach-campagne verschijnen hier.</p>
     </div>
   </section>
+
+  </div><!-- /kib-blok -->
+
+  <style is:global>
+    .s-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .s-chip { border: 1px solid var(--p-border); background: var(--p-surface); color: var(--p-ink-3);
+      border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer; }
+    .s-chip b { font-weight: 600; margin-left: 6px; color: var(--p-ink-4); font-variant-numeric: tabular-nums; }
+    .s-chip.on { background: var(--p-ink); color: #fff; border-color: var(--p-ink); }
+    .s-chip.on b { color: rgba(255,255,255,.75); }
+    .s-sub { font-size: 12px; font-weight: 400; color: var(--p-ink-4); margin-left: 8px; }
+    .s-h2 { font-size: 17px; font-weight: 600; color: var(--p-ink); }
+    .s-note { font-size: 12px; color: var(--p-ink-4); margin-top: 10px; max-width: 80ch; }
+    .s-bar { display: grid; grid-template-columns: minmax(120px, 48%) 1fr 44px; gap: 10px; align-items: center;
+      font-size: 13px; padding: 5px 0; color: var(--p-ink-3); }
+    .s-bar .l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .s-bar .t { height: 8px; border-radius: 4px; background: var(--p-subtle); overflow: hidden; }
+    .s-bar .t i { display: block; height: 100%; background: var(--p-ink); border-radius: 4px; }
+    .s-bar .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--p-ink); font-weight: 500; }
+    .s-leeg { font-size: 13px; color: var(--p-ink-4); }
+  </style>
 
   <div id="vk-modal" class="pmodal-backdrop">
     <div class="pmodal">
@@ -189,6 +270,144 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 
       var STATE = { leads: [], prospects: [] };
 
+      // ── Alle sites: lead-ledger met filter per site en statistiek ──────────
+      var SITES = [
+        { key: 'kib', label: 'Keuken in Beeld' },
+        { key: 'alfa', label: 'Alfa Reclame' },
+        { key: 'aanloop', label: 'AanloopAI' },
+        { key: 'fth', label: 'FleetTrack Holland' },
+        { key: 'zoekeen', label: 'zoekeen' },
+      ];
+      var SITE_LABEL = {};
+      SITES.forEach(function (s) { SITE_LABEL[s.key] = s.label; });
+      var LEDGER = [];
+      var SITE = '';
+      var TOON = 50;
+      var DAG = 86400000;
+
+      function bronVan(l) {
+        if (l.utm_source) return l.utm_source + (l.utm_medium ? ' / ' + l.utm_medium : '');
+        if (l.referrer_host) return l.referrer_host.replace(/^www\./, '');
+        return 'direct / onbekend';
+      }
+      function datumTijd(ms) {
+        if (!ms) return '—';
+        var d = new Date(ms);
+        return d.toLocaleDateString('nl-NL', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' +
+          d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+      }
+      function tel(lijst, sleutelFn) {
+        var m = {};
+        lijst.forEach(function (l) { var k = sleutelFn(l) || '—'; m[k] = (m[k] || 0) + 1; });
+        return Object.keys(m).map(function (k) { return { k: k, n: m[k] }; })
+          .sort(function (a, b) { return b.n - a.n || (a.k < b.k ? -1 : 1); });
+      }
+      function balken(elId, rijen, max) {
+        var el = document.getElementById(elId);
+        if (!rijen.length) { el.innerHTML = '<div class="s-leeg">Geen leads in deze selectie.</div>'; return; }
+        var top = max || Math.max.apply(null, rijen.map(function (r) { return r.n; })) || 1;
+        el.innerHTML = rijen.map(function (r) {
+          return '<div class="s-bar"><span class="l" title="' + esc(r.k) + '">' + esc(r.k) + '</span>' +
+            '<span class="t"><i style="width:' + Math.round((r.n / top) * 100) + '%"></i></span>' +
+            '<span class="n">' + r.n + '</span></div>';
+        }).join('');
+      }
+      function weekStart(ms) {             // maandag 00:00 lokale tijd
+        var d = new Date(ms); d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+        return d.getTime();
+      }
+
+      function renderLedger() {
+        var nu = Date.now();
+        var sel = SITE ? LEDGER.filter(function (l) { return l.site === SITE; }) : LEDGER;
+        var in7 = function (l) { return l.received_at >= nu - 7 * DAG; };
+        var in30 = function (l) { return l.received_at >= nu - 30 * DAG; };
+
+        // chips
+        var aantal = {};
+        LEDGER.forEach(function (l) { aantal[l.site] = (aantal[l.site] || 0) + 1; });
+        document.getElementById('s-chips').innerHTML =
+          '<button class="s-chip' + (SITE === '' ? ' on' : '') + '" data-site="">Alle sites<b>' + LEDGER.length + '</b></button>' +
+          SITES.map(function (s) {
+            return '<button class="s-chip' + (SITE === s.key ? ' on' : '') + '" data-site="' + s.key + '">' +
+              esc(s.label) + '<b>' + (aantal[s.key] || 0) + '</b></button>';
+          }).join('');
+
+        // kpi's
+        var n7 = sel.filter(in7).length, n30 = sel.filter(in30).length;
+        var vorige7 = sel.filter(function (l) { return l.received_at >= nu - 14 * DAG && l.received_at < nu - 7 * DAG; }).length;
+        var open = sel.filter(function (l) { return !l.answered_at; }).length;
+        var oudste = sel.length ? sel[sel.length - 1].received_at : null;
+        document.getElementById('s-totaal').textContent = sel.length;
+        document.getElementById('s-totaal-hint').textContent = oudste ? 'sinds ' + new Date(oudste).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' }) : 'nog geen leads';
+        document.getElementById('s-7d').textContent = n7;
+        document.getElementById('s-7d-hint').textContent = 'week ervoor: ' + vorige7;
+        document.getElementById('s-30d').textContent = n30;
+        document.getElementById('s-30d-hint').textContent = n30 ? 'gemiddeld ' + (n30 / 30 * 7).toFixed(1).replace('.', ',') + ' per week' : '';
+        document.getElementById('s-open').textContent = open;
+        document.getElementById('s-open-hint').textContent = sel.length ? (sel.length - open) + ' van ' + sel.length + ' gemarkeerd' : '';
+
+        // per site (alleen bij "Alle sites")
+        document.getElementById('s-persite-card').classList.toggle('hidden', SITE !== '');
+        document.getElementById('s-persite').innerHTML = SITES.map(function (s) {
+          var r = LEDGER.filter(function (l) { return l.site === s.key; });
+          var laatste = r.length ? datumTijd(r[0].received_at) : '<span style="color:var(--p-ink-4)">geen lead in het ledger</span>';
+          return '<tr><td class="primary">' + esc(s.label) + '</td><td class="num">' + r.length + '</td>' +
+            '<td class="num">' + r.filter(in7).length + '</td><td class="num">' + r.filter(in30).length + '</td>' +
+            '<td>' + laatste + '</td><td class="num">' + r.filter(function (l) { return !l.answered_at; }).length + '</td></tr>';
+        }).join('');
+
+        // per week (laatste 8 weken, oud -> nieuw)
+        var w0 = weekStart(nu), weken = [];
+        for (var i = 7; i >= 0; i--) {
+          var van = w0 - i * 7 * DAG, tot = van + 7 * DAG;
+          weken.push({
+            k: 'week van ' + new Date(van).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }),
+            n: sel.filter(function (l) { return l.received_at >= van && l.received_at < tot; }).length,
+          });
+        }
+        var wmax = Math.max.apply(null, weken.map(function (w) { return w.n; })) || 1;
+        document.getElementById('s-week').innerHTML = weken.map(function (r) {
+          return '<div class="s-bar"><span class="l">' + esc(r.k) + '</span><span class="t"><i style="width:' +
+            Math.round((r.n / wmax) * 100) + '%"></i></span><span class="n">' + r.n + '</span></div>';
+        }).join('');
+
+        balken('s-form', tel(sel, function (l) { return (SITE ? '' : (SITE_LABEL[l.site] || l.site) + ' · ') + (l.form || 'onbekend'); }).slice(0, 10));
+        balken('s-bron', tel(sel, bronVan).slice(0, 10));
+
+        // tabel
+        document.getElementById('s-tabel-titel').textContent = 'Leads — ' + (SITE ? SITE_LABEL[SITE] : 'alle sites');
+        document.getElementById('s-tabel-sub').textContent = sel.length ? Math.min(TOON, sel.length) + ' van ' + sel.length : '';
+        document.getElementById('s-tablewrap').classList.toggle('hidden', sel.length === 0);
+        document.getElementById('s-empty').classList.toggle('hidden', sel.length > 0);
+        document.getElementById('s-rows').innerHTML = sel.slice(0, TOON).map(function (l) {
+          return '<tr><td>' + esc(datumTijd(l.received_at)) + '</td>' +
+            '<td class="primary">' + esc(SITE_LABEL[l.site] || l.site) + '</td>' +
+            '<td>' + orDash(l.form) + '</td><td>' + orDash(l.landing) + '</td><td>' + esc(bronVan(l)) + '</td>' +
+            '<td>' + (l.answered_at ? '<span class="pbadge pbadge--green">ja</span>' : '<span class="pbadge pbadge--gray">nee</span>') + '</td></tr>';
+        }).join('');
+        document.getElementById('s-meer').classList.toggle('hidden', sel.length <= TOON);
+
+        // de volledige keukeninbeeld-leads horen bij "alle sites" en bij keukeninbeeld
+        document.getElementById('kib-blok').classList.toggle('hidden', !(SITE === '' || SITE === 'kib'));
+      }
+      document.getElementById('s-chips').addEventListener('click', function (e) {
+        var b = e.target.closest('.s-chip');
+        if (!b) return;
+        SITE = b.getAttribute('data-site') || '';
+        TOON = 50;
+        renderLedger();
+      });
+      document.getElementById('s-meer').addEventListener('click', function () { TOON += 100; renderLedger(); });
+
+      function loadLedger() {
+        return fetch('/api/admin/ledger?limit=2000', { credentials: 'same-origin' })
+          .then(function (r) { return r.ok ? r.json() : { leads: [] }; })
+          .then(function (j) { LEDGER = (j && j.leads) || []; renderLedger(); })
+          .catch(function () { LEDGER = []; renderLedger(); });
+      }
+
       function fillProspectSelect() {
         var sel = document.getElementById('vk-prospect');
         var options = ['<option value="">Kies koper (prospect)...</option>'];
@@ -275,6 +494,7 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
           .finally(function () { btn.disabled = false; });
       });
 
+      loadLedger();
       load();
     })();
   </script>
