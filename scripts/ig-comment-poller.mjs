@@ -21,6 +21,11 @@ const REFRESH_MS = 7 * DAY;
 // Ongeldig token (code 190): niet elke ronde opnieuw proberen. Een nieuw token
 // komt via een deploy, en die herstart de bot.
 export const DEAD_TOKEN_WAIT_MS = 6 * 3600 * 1000;
+// Meta's limiet per account: 4800 x impressies per 24 uur. Bij een limietfout
+// even wachten in plaats van elke ronde opnieuw tegen de muur lopen.
+export const RATE_LIMIT_WAIT_MS = 5 * 60 * 1000;
+const RATE_LIMIT_CODES = new Set([4, 17, 32, 613, 80002]);
+export const isRateLimit = (e) => RATE_LIMIT_CODES.has(e?.code) || e?.status === 429;
 const FULL_SCAN_MS = 3600 * 1000;
 const MEDIA_LIMIT = 25;
 
@@ -118,6 +123,7 @@ export class CommentPoller {
         `HTTP ${res.status} code ${data.error?.code ?? "?"}: ${String(data.error?.message || "").slice(0, 200)}`,
       );
       err.code = data.error?.code;
+      err.status = res.status;
       throw err;
     }
     return data;
@@ -215,6 +221,7 @@ export class CommentPoller {
         } catch (e) {
           Object.assign(this.status[a.key], { ok: false, error: e.message });
           if (e.code === 190) this.status[a.key].retryAt = this.now() + DEAD_TOKEN_WAIT_MS;
+          else if (isRateLimit(e)) this.status[a.key].retryAt = this.now() + RATE_LIMIT_WAIT_MS;
           this.log.error(`[${a.key}] poll mislukt: ${e.message}`);
         }
       }
