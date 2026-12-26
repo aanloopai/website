@@ -1,5 +1,11 @@
 # Instagram Reels Pipeline — Aanloop
 
+> **Buiten gebruik sinds 26 dec 2026.** Instagram wordt via Postiz gepubliceerd. De workflows
+> `ig-publish.yml`, `ig-reels-publish.yml`, `ig-stories-publish.yml` en `ig-supply-watch.yml` zijn
+> verwijderd; scripts en schedule-bestanden staan er alleen nog als archief. `ig-token-health.yml`
+> blijft, omdat de DM-bot (`ig-dm-deploy.yml`) hetzelfde `META_PAGE_ACCESS_TOKEN` gebruikt.
+
+
 Otomatik Reels render + publish pipeline voor @aanloop.ai.
 
 **Architectuur:**
