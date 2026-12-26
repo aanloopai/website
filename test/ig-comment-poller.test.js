@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { CommentPoller, keywordIn, selectComments, MAX_TRIES, DEAD_TOKEN_WAIT_MS } from '../scripts/ig-comment-poller.mjs';
+import { CommentPoller, keywordIn, selectComments, MAX_TRIES, DEAD_TOKEN_WAIT_MS, RATE_LIMIT_WAIT_MS } from '../scripts/ig-comment-poller.mjs';
 
 const T0 = Date.parse('2026-12-24T10:00:00Z');
 const MIN = 60_000;
@@ -110,6 +110,26 @@ describe('ongeldig token', () => {
     expect(tries).toBe(1);
     expect(p.health().active.kib.ok).toBe(true);
     clock += DEAD_TOKEN_WAIT_MS + 1;
+    await p.pollAll();
+    expect(tries).toBe(2);
+  });
+});
+
+describe('limiet van Meta', () => {
+  it('wacht na een limietfout en probeert het daarna opnieuw', async () => {
+    let tries = 0;
+    const f = async (url, opt) => {
+      if (new URL(url).pathname.endsWith('/me/media')) {
+        tries++;
+        return { ok: false, status: 400, json: async () => ({ error: { code: 80002, message: 'limiet' } }) };
+      }
+      return fakeFetch(url, opt);
+    };
+    const p = new CommentPoller({ accounts: cfg.accounts, env: { IG_TOKEN_KIB: 'tok' }, statePath: path.join(dir, 's.json'), fetchFn: f, now: () => clock, log: quiet });
+    await p.load();
+    await p.pollAll(); await p.pollAll(); await p.pollAll();
+    expect(tries).toBe(1);
+    clock += RATE_LIMIT_WAIT_MS + 1;
     await p.pollAll();
     expect(tries).toBe(2);
   });
