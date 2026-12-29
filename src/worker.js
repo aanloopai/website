@@ -51,6 +51,7 @@ import { ledgerIngest, ledgerRead, recordOwnLead } from './lib/lead-ledger.js';
 import { visibilityIngest, visibilityEvent, visibilitySummary, beaconScript, gbpSyncIfDue } from './lib/visibility.js';
 import { resultatenPublic } from './lib/resultaten-public.js';
 import { handleHomeMarkdown } from './lib/markdown-home.js';
+import { handleTekenen } from './lib/tekenen.js';
 
 const NOTIFICATION_EMAIL = 'hello@aanloopai.nl';
 const SENDER_EMAIL = 'hello@aanloopai.nl';
@@ -1581,6 +1582,9 @@ export default {
       if (request.method === 'OPTIONS') return new Response(null, { headers: PORTAL_CORS_HEADERS });
       return handleAdminApi(request, env);
     }
+
+    // Losse tekenlink voor één overeenkomst (token in de URL, geen login).
+    if (url.pathname.startsWith('/tekenen/')) return handleTekenen(request, env, url);
 
     // Klantenportaal: oude /klanten-URL's (spec) -> /portal (301, permanent).
     if (url.pathname === '/klanten' || url.pathname === '/klanten/') {
