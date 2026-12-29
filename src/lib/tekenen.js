@@ -1,22 +1,26 @@
 // Losse tekenlink: /tekenen/<token>. Eén document lezen, met de vinger tekenen en
 // daarna de ondertekende PDF downloaden, zonder portaal-login. Het token (32 random
-// bytes) is de toegang; D1 bewaart alleen de hash. Tabel: migrations/0030.
+// bytes) plus een toegangscode is de toegang; D1 bewaart alleen hashes. Tabel: migrations/0030 en 0031.
 //   GET  /tekenen/<token>      leespagina + formulier, of de bedankpagina na tekenen
+//   POST /tekenen/<token>/code toegangscode controleren, zet een sessiecookie
 //   POST /tekenen/<token>      ondertekenen (JSON)
 //   GET  /tekenen/<token>/pdf  ondertekende PDF, pas beschikbaar na ondertekening
 import { jsonResponse, errorResponse } from './google-auth.js';
-import { randomId, randomToken, sha256Hex } from './auth.js';
+import { randomId, randomToken, readCookie, sha256Hex } from './auth.js';
 import { escapeHtml } from './escape.js';
 import { renderHtml } from './markdown-lite.js';
 import { rateLimit } from './rate-limit.js';
-import { notifyTelegram } from './notify.js';
+import { alertStaff, notifyTelegram } from './notify.js';
 import { sendMail } from './portal-routes.js';
 import { decodeSignaturePng, formatAmsterdam } from './overeenkomst-core.js';
 import { buildAgreementPdf } from './agreement-pdf.js';
 
 const STAFF_MAIL = 'm.dogan@aanloopai.nl';
-const PATH = /^\/tekenen\/([a-f0-9]{64})(\/pdf)?\/?$/;
+const PATH = /^\/tekenen\/([a-f0-9]{64})(\/pdf|\/code)?\/?$/;
 const MAX_BODY = 500 * 1024;
+const MAX_CODE_FAILS = 10;
+const SESSION_MS = 2 * 60 * 60 * 1000;
+const COOKIE = 'aanloop_teken';
 
 export const bevoegdLabel = (bedrijf) => `Ik ben bevoegd om ${bedrijf} te vertegenwoordigen en teken deze overeenkomst digitaal. Deze handtekening is rechtsgeldig (eIDAS, art. 3:15a BW).`;
 export const AKKOORD_LABEL = 'Ik heb de hele overeenkomst gelezen en ga akkoord, ook met de looptijd en de automatische verlenging.';
@@ -78,7 +82,7 @@ const nietBeschikbaar = (status = 404) => page('Link niet beschikbaar', '<div cl
 
 function klaarHtml(doc, token) {
   return `<div class="card"><h1>De overeenkomst is ondertekend</h1><p>Getekend door ${escapeHtml(doc.typed_name)} op ${escapeHtml(formatAmsterdam(doc.signed_at))}.</p>
-<a class="btn" href="/tekenen/${token}/pdf">Download de ondertekende overeenkomst</a><p class="mut">Bewaar de PDF in uw eigen administratie.</p></div>`;
+<a class="btn" href="/tekenen/${token}/pdf">Download de ondertekende overeenkomst</a><p class="mut">${doc.klant_mail_at ? `Wij hebben de PDF ook gestuurd naar ${escapeHtml(doc.signer_email)}. ` : ''}Bewaar de PDF in uw eigen administratie.</p></div>`;
 }
 
 const CLIENT_JS = `(function(){var $=function(i){return document.getElementById(i)},c=$('cv'),x=c.getContext('2d'),n=0,on=false,w0=0,busy=false;
@@ -104,11 +108,57 @@ function aanloopHtml(b64) {
   return `<div class="card"><h2 class="top">Ondertekend namens AanloopAI</h2>${img}<p><b>Mustafa Dogan</b><br>Eigenaar, 4M Enterprise (AanloopAI)</p></div>`;
 }
 
+// Zonder sessie is van het document niets te zien, ook de partijen niet.
+const CODE_HTML = `<div class="card"><h1>Overeenkomst van AanloopAI</h1><p>Vul de toegangscode in die u van AanloopAI heeft gekregen.</p>
+<form id="cf"><label class="f" for="code">Toegangscode</label><input type="text" id="code" inputmode="numeric" autocomplete="off" maxlength="12" required>
+<p class="err" id="fout" role="alert" hidden></p><button type="submit" class="btn" id="open">Overeenkomst openen</button></form></div>`;
+const GETEKEND_HTML = '<div class="card"><h1>Deze overeenkomst is ondertekend</h1><p>De toegangscode werkt daarom niet meer. De ondertekende PDF is per e-mail verstuurd. Heeft u geen mail ontvangen? Mail dan naar m.dogan@aanloopai.nl.</p></div>';
+const CODE_JS = `(function(){var $=function(i){return document.getElementById(i)};$('cf').addEventListener('submit',function(e){e.preventDefault();var b=$('open');b.disabled=true;$('fout').hidden=true;
+fetch(location.pathname.replace(/\\/$/,'')+'/code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('code').value})})
+.then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');location.reload()})})
+.catch(function(x){b.disabled=false;$('fout').textContent=x.message&&!/fetch|JSON|load/i.test(x.message)?x.message:'Dat lukte niet. Controleer uw verbinding en probeer het opnieuw.';$('fout').hidden=false})})})();`;
+
+async function heeftSessie(request, doc) {
+  if (!doc.code_hash) return true;
+  if (!doc.session_hash || !(doc.session_exp > Date.now())) return false;
+  const v = readCookie(request, COOKIE);
+  return !!v && /^[a-f0-9]{64}$/.test(v) && await sha256Hex(v) === doc.session_hash;
+}
+
+async function controleerCode(request, env, doc, token, url) {
+  if (request.headers.get('Origin') !== url.origin) return errorResponse('Ongeldige aanvraag', 403);
+  if (doc.status !== 'open' || !doc.code_hash) return errorResponse('Deze code werkt niet meer.', 409);
+  const geblokkeerd = () => errorResponse('Te vaak een verkeerde code. Neem contact op met AanloopAI: m.dogan@aanloopai.nl.', 423);
+  let b;
+  try { b = JSON.parse((await request.text()).slice(0, 1000)); } catch { b = null; }
+  const code = str(b?.code, 40).replace(/\D/g, '');
+  if (!code) return errorResponse('Vul de toegangscode in.', 400);
+  // Eerst de poging tellen, dan pas vergelijken: gelijktijdig raden levert geen extra pogingen op.
+  const claim = await env.PORTAL_DB.prepare("UPDATE teken_documenten SET code_fails = code_fails + 1 WHERE id = ? AND status = 'open' AND code_fails < ?")
+    .bind(doc.id, MAX_CODE_FAILS).run();
+  if (claim?.meta?.changes !== 1) return geblokkeerd();
+  if (await sha256Hex(`${token}:${code}`) !== doc.code_hash) {
+    if (doc.code_fails + 1 >= MAX_CODE_FAILS) {
+      await notifyTelegram(env, `Tekenlink geblokkeerd na ${MAX_CODE_FAILS} verkeerde codes: ${doc.bedrijf} (${doc.id})`);
+      return geblokkeerd();
+    }
+    return errorResponse('Deze code klopt niet. Controleer de code en probeer het opnieuw.', 401);
+  }
+  const sessie = randomToken();
+  await env.PORTAL_DB.prepare('UPDATE teken_documenten SET code_fails = 0, session_hash = ?, session_exp = ? WHERE id = ?')
+    .bind(await sha256Hex(sessie), Date.now() + SESSION_MS, doc.id).run();
+  const res = jsonResponse({ ok: true });
+  const headers = new Headers(res.headers);
+  headers.set('Cache-Control', 'private, no-store');
+  headers.append('Set-Cookie', `${COOKIE}=${sessie}; Path=/tekenen/${token}; Max-Age=${SESSION_MS / 1000}; HttpOnly; Secure; SameSite=Lax`);
+  return new Response(res.body, { status: 200, headers });
+}
+
 function tekenHtml(doc, aanloopB64) {
   return `<div class="card">${renderHtml(doc.body_markdown)}</div>
 ${aanloopHtml(aanloopB64)}
 <div class="card"><h2 class="top" id="tekenen">Ondertekenen namens ${escapeHtml(doc.bedrijf)}</h2>
-<p class="mut">AanloopAI heeft al getekend. Na uw handtekening kunt u de overeenkomst als PDF downloaden.</p>
+<p class="mut">AanloopAI heeft al getekend. Na uw handtekening kunt u de overeenkomst als PDF downloaden${doc.signer_email ? ` en sturen wij een kopie naar ${escapeHtml(doc.signer_email)}` : ''}.</p>
 <label class="f" for="naam">Volledige naam</label><input type="text" id="naam" maxlength="120" autocomplete="name" value="${escapeHtml(doc.signer_name)}">
 <label class="f" for="functie">Functie</label><input type="text" id="functie" maxlength="80" autocomplete="organization-title" placeholder="Bijvoorbeeld bestuurder" value="${escapeHtml(doc.functie || '')}">
 <div class="row"><b>Handtekening</b><button type="button" class="lnk" id="wis">Wissen</button></div>
@@ -158,7 +208,7 @@ async function onderteken(request, env, doc, url) {
   const ua = (request.headers.get('User-Agent') || '').slice(0, 300) || null;
   const evidence = await sha256Hex(JSON.stringify({
     id: doc.id, contentSha256: doc.content_sha256, naam, functie, akkoord: AKKOORD_LABEL, bevoegd: bevoegdLabel(doc.bedrijf),
-    signedAt, ip, ua, signatureSha256: await sha256Bytes(png),
+    signedAt, ip, ua, metToegangscode: !!doc.code_hash, signatureSha256: await sha256Bytes(png),
   }));
   const pdfInput = {
     agreement: { id: doc.id, title: doc.title, signed_at: signedAt, evidence_sha256: evidence },
@@ -177,9 +227,10 @@ async function onderteken(request, env, doc, url) {
   const klantKey = `${base}:klant`;
   const cleanup = () => Promise.allSettled([env.PORTAL_FILES.delete(base), env.PORTAL_FILES.delete(klantKey)]);
   let full;
+  let klant;
   try {
     full = await buildAgreementPdf(pdfInput);
-    const klant = await buildAgreementPdf({ ...pdfInput, auditTrail: false });
+    klant = await buildAgreementPdf({ ...pdfInput, auditTrail: false });
     await env.PORTAL_FILES.put(base, toBuffer(full), { metadata: { mime: 'application/pdf' } });
     await env.PORTAL_FILES.put(klantKey, toBuffer(klant), { metadata: { mime: 'application/pdf' } });
   } catch (err) {
@@ -196,11 +247,29 @@ async function onderteken(request, env, doc, url) {
     await cleanup();
     return errorResponse('Deze overeenkomst is al ondertekend.', 409);
   }
+  // Afzender is hello@aanloopai.nl (sendMail). Een mislukte mail maakt de handtekening niet ongeldig,
+  // maar wordt wel gemeld zodat iemand de PDF alsnog stuurt.
+  const bestand = `overeenkomst-${doc.id}.pdf`;
+  const wanneer = escapeHtml(formatAmsterdam(signedAt));
   try {
-    await sendMail(env, STAFF_MAIL, 'Mustafa Dogan', `[Tekenlink] Ondertekend: ${doc.bedrijf}`,
-      `<p>${escapeHtml(naam)} (${escapeHtml(functie)}) heeft "${escapeHtml(doc.title)}" ondertekend op ${escapeHtml(formatAmsterdam(signedAt))}. De PDF met controlelogboek zit in de bijlage.</p>`,
-      [{ name: `overeenkomst-${doc.id}.pdf`, contentBase64: bytesToBase64(full) }]);
-  } catch (err) { console.error('[tekenen] mail mislukt:', err?.message || err); }
+    await sendMail(env, STAFF_MAIL, 'Mustafa Dogan', `Ondertekend: ${doc.title} (${doc.bedrijf})`,
+      `<p>${escapeHtml(naam)} (${escapeHtml(functie)}) heeft "${escapeHtml(doc.title)}" ondertekend op ${wanneer}. De PDF met controlelogboek zit in de bijlage.</p>`,
+      [{ name: bestand, contentBase64: bytesToBase64(full) }]);
+  } catch (err) {
+    console.error('[tekenen] mail aan AanloopAI mislukt:', err?.message || err);
+    await alertStaff(env, 'Tekenlink: mail aan AanloopAI mislukt', `${doc.bedrijf} (${doc.id}) heeft wel getekend.`);
+  }
+  if (doc.signer_email) {
+    try {
+      await sendMail(env, doc.signer_email, naam, `Uw ondertekende overeenkomst met AanloopAI`,
+        `<p>Beste ${escapeHtml(naam)},</p><p>Bedankt voor het ondertekenen. In de bijlage vindt u de overeenkomst die u op ${wanneer} namens ${escapeHtml(doc.bedrijf)} heeft getekend.</p><p>Heeft u een vraag? Mail naar m.dogan@aanloopai.nl.</p><p>Groet,<br>Mustafa Dogan</p>`,
+        [{ name: bestand, contentBase64: bytesToBase64(klant) }]);
+      await env.PORTAL_DB.prepare('UPDATE teken_documenten SET klant_mail_at = ? WHERE id = ?').bind(Date.now(), doc.id).run();
+    } catch (err) {
+      console.error('[tekenen] mail aan ondertekenaar mislukt:', err?.message || err);
+      await alertStaff(env, 'Tekenlink: mail aan klant mislukt', `Stuur de PDF zelf naar ${doc.signer_email} (${doc.bedrijf}, ${doc.id}).`);
+    }
+  }
   await notifyTelegram(env, `Overeenkomst ondertekend: ${doc.bedrijf} (${naam}, ${doc.id})`);
   return jsonResponse({ ok: true });
 }
@@ -208,12 +277,18 @@ async function onderteken(request, env, doc, url) {
 export async function handleTekenen(request, env, url) {
   const m = url.pathname.match(PATH);
   if (!m || !env.PORTAL_DB) return nietBeschikbaar();
-  const [, token, pdf] = m;
+  const [, token, sub] = m;
   const doc = await env.PORTAL_DB.prepare('SELECT * FROM teken_documenten WHERE token_hash = ?').bind(await sha256Hex(token)).first();
   if (!doc || !['open', 'signed'].includes(doc.status)) return nietBeschikbaar();
   if (doc.status === 'open' && doc.expires_at < Date.now()) return nietBeschikbaar(410);
 
-  if (pdf) {
+  if (sub === '/code') {
+    if (request.method !== 'POST') return nietBeschikbaar();
+    return controleerCode(request, env, doc, token, url);
+  }
+  const sessie = await heeftSessie(request, doc);
+  if (sub === '/pdf') {
+    if (!sessie) return nietBeschikbaar();
     if (request.method !== 'GET' || doc.status !== 'signed') return nietBeschikbaar();
     const buf = await env.PORTAL_FILES.get(doc.pdf_klant_key, 'arrayBuffer');
     if (!buf) return nietBeschikbaar();
@@ -221,8 +296,13 @@ export async function handleTekenen(request, env, url) {
       headers: { ...PRIVATE_HEADERS, 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="overeenkomst-${doc.id}.pdf"` },
     });
   }
+  if (request.method === 'POST' && !sessie) return errorResponse('Uw sessie is verlopen. Laad de pagina opnieuw en vul de code nog een keer in.', 401);
   if (request.method === 'POST') return onderteken(request, env, doc, url);
   if (request.method !== 'GET' && request.method !== 'HEAD') return errorResponse('Methode niet toegestaan', 405);
+  if (!sessie) {
+    return doc.status === 'signed' ? page('Overeenkomst ondertekend', GETEKEND_HTML)
+      : page('Overeenkomst openen', CODE_HTML, { script: CODE_JS });
+  }
   if (doc.status === 'signed') return page('Overeenkomst ondertekend', klaarHtml(doc, token));
   return page('Overeenkomst ondertekenen', tekenHtml(doc, await loadAanloopB64(env)), { script: CLIENT_JS });
 }
