@@ -28,7 +28,6 @@ beforeEach(async () => {
   vi.stubGlobal('fetch', vi.fn(async () => new Response('{}')));
   const d1 = makeD1();
   d1.raw.exec(readFileSync(new URL('../migrations/0030_teken_documenten.sql', import.meta.url), 'utf8'));
-  d1.raw.exec(readFileSync(new URL('../migrations/0031_teken_code.sql', import.meta.url), 'utf8'));
   env = { PORTAL_DB: d1, PORTAL_FILES: makeKv() };
   ({ token, id } = await maakTekenDocument(d1, { title: 'Voorbeeld', bedrijf: 'Test BV', body: BODY }));
 });

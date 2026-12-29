@@ -1,6 +1,6 @@
 // Losse tekenlink: /tekenen/<token>. Eén document lezen, met de vinger tekenen en
 // daarna de ondertekende PDF downloaden, zonder portaal-login. Het token (32 random
-// bytes) plus een toegangscode is de toegang; D1 bewaart alleen hashes. Tabel: migrations/0030 en 0031.
+// bytes) plus een toegangscode is de toegang; D1 bewaart alleen hashes. Tabel: migrations/0030.
 //   GET  /tekenen/<token>      leespagina + formulier, of de bedankpagina na tekenen
 //   POST /tekenen/<token>/code toegangscode controleren, zet een sessiecookie
 //   POST /tekenen/<token>      ondertekenen (JSON)
