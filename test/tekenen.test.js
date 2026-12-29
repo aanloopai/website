@@ -74,6 +74,11 @@ describe('tekenlink', () => {
     expect(html.indexOf('Ondertekend namens AanloopAI')).toBeLessThan(html.indexOf('id="cv"'));
   });
 
+  it('vult een vooraf opgegeven functie in, aanpasbaar door de ondertekenaar', async () => {
+    env.PORTAL_DB.raw.prepare("UPDATE teken_documenten SET functie = 'Eigenaar'").run();
+    expect(await (await call(`/tekenen/${token}`)).text()).toMatch(/id="functie"[^>]*value="Eigenaar"/);
+  });
+
   it('verlopen link werkt niet', async () => {
     env.PORTAL_DB.raw.prepare('UPDATE teken_documenten SET expires_at = 1').run();
     expect((await call(`/tekenen/${token}`)).status).toBe(410);

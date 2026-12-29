@@ -110,7 +110,7 @@ ${aanloopHtml(aanloopB64)}
 <div class="card"><h2 class="top" id="tekenen">Ondertekenen namens ${escapeHtml(doc.bedrijf)}</h2>
 <p class="mut">AanloopAI heeft al getekend. Na uw handtekening kunt u de overeenkomst als PDF downloaden.</p>
 <label class="f" for="naam">Volledige naam</label><input type="text" id="naam" maxlength="120" autocomplete="name" value="${escapeHtml(doc.signer_name)}">
-<label class="f" for="functie">Functie</label><input type="text" id="functie" maxlength="80" autocomplete="organization-title" placeholder="Bijvoorbeeld bestuurder">
+<label class="f" for="functie">Functie</label><input type="text" id="functie" maxlength="80" autocomplete="organization-title" placeholder="Bijvoorbeeld bestuurder" value="${escapeHtml(doc.functie || '')}">
 <div class="row"><b>Handtekening</b><button type="button" class="lnk" id="wis">Wissen</button></div>
 <canvas id="cv" role="img" aria-label="Vak om uw handtekening te tekenen"></canvas><p class="mut">Teken met uw vinger in het vak.</p>
 <label class="chk"><input type="checkbox" id="akkoord"><span>${escapeHtml(AKKOORD_LABEL)}</span></label>
