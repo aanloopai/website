@@ -66,6 +66,14 @@ describe('tekenlink', () => {
     expect(await post()).toBe(409);
   });
 
+  it('toont de opgeslagen handtekening van AanloopAI vóór het tekenvak', async () => {
+    const b64 = png().split(',')[1];
+    env.PORTAL_DB.raw.prepare('INSERT INTO portal_assets (key, value_b64, mime, created_at) VALUES (?, ?, ?, ?)').run('handtekening-aanloopai', b64, 'image/png', 1);
+    const html = await (await call(`/tekenen/${token}`)).text();
+    expect(html).toContain(`src="data:image/png;base64,${b64}"`);
+    expect(html.indexOf('Ondertekend namens AanloopAI')).toBeLessThan(html.indexOf('id="cv"'));
+  });
+
   it('verlopen link werkt niet', async () => {
     env.PORTAL_DB.raw.prepare('UPDATE teken_documenten SET expires_at = 1').run();
     expect((await call(`/tekenen/${token}`)).status).toBe(410);
