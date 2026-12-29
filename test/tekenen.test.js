@@ -18,9 +18,9 @@ function png(w = 40, h = 20) {
 }
 
 let env; let token; let id;
-const call = (path, { method = 'GET', body, origin = SITE_ORIGIN } = {}) => {
+const call = (path, { method = 'GET', body, origin = SITE_ORIGIN, cookie } = {}) => {
   const url = new URL(`${SITE_ORIGIN}${path}`);
-  return handleTekenen(new Request(url, { method, headers: { Origin: origin, 'CF-Connecting-IP': '203.0.113.9' }, body: body && JSON.stringify(body) }), env, url);
+  return handleTekenen(new Request(url, { method, headers: { Origin: origin, 'CF-Connecting-IP': '203.0.113.9', ...(cookie ? { Cookie: cookie } : {}) }, body: body && JSON.stringify(body) }), env, url);
 };
 const goed = async (o = {}) => ({ content_sha256: await sha256Hex(BODY), naam: 'Test Persoon', functie: 'bestuurder', akkoord: true, bevoegd: true, signature_png: png(), ...o });
 
@@ -77,6 +77,48 @@ describe('tekenlink', () => {
   it('vult een vooraf opgegeven functie in, aanpasbaar door de ondertekenaar', async () => {
     env.PORTAL_DB.raw.prepare("UPDATE teken_documenten SET functie = 'Eigenaar'").run();
     expect(await (await call(`/tekenen/${token}`)).text()).toMatch(/id="functie"[^>]*value="Eigenaar"/);
+  });
+
+  describe('met toegangscode', () => {
+    const zet = async (extra = '') => env.PORTAL_DB.raw.prepare(`UPDATE teken_documenten SET code_hash = ?${extra}`).run(await sha256Hex(`${token}:12345678`));
+    const login = (code, x) => call(`/tekenen/${token}/code`, { method: 'POST', body: { code }, ...x });
+
+    it('toont zonder code niets van het document en laat niet tekenen of downloaden', async () => {
+      await zet();
+      const html = await (await call(`/tekenen/${token}`)).text();
+      expect(html).toContain('Toegangscode');
+      expect(html).not.toContain('Test BV'); expect(html).not.toContain('1.1 Tekst');
+      expect((await call(`/tekenen/${token}`, { method: 'POST', body: await goed() })).status).toBe(401);
+      expect((await call(`/tekenen/${token}/pdf`)).status).toBe(404);
+      expect((await login('12345678', { origin: 'https://kwaad.example' })).status).toBe(403);
+    });
+
+    it('opent met de code, mailt beide partijen vanaf hello@ en sluit de code na tekenen', async () => {
+      await zet(", signer_email = 'klant@example.nl'");
+      env.BREVO_API_KEY = 'x';
+      expect((await login('00000000')).status).toBe(401);
+      const ok = await login('1234 5678');
+      expect(ok.status).toBe(200);
+      const set = ok.headers.get('Set-Cookie');
+      expect(set).toMatch(/HttpOnly; Secure; SameSite=Lax/);
+      const cookie = set.split(';')[0];
+      expect(await (await call(`/tekenen/${token}`, { cookie })).text()).toContain('1.1 Tekst');
+      expect((await call(`/tekenen/${token}`, { method: 'POST', body: await goed(), cookie })).status).toBe(200);
+      const mails = fetch.mock.calls.filter(([u]) => String(u).includes('brevo')).map(([, o]) => JSON.parse(o.body));
+      expect(mails.map((m) => m.to[0].email)).toEqual(['m.dogan@aanloopai.nl', 'klant@example.nl']);
+      for (const m of mails) { expect(m.sender.email).toBe('hello@aanloopai.nl'); expect(m.attachment).toHaveLength(1); }
+      expect((await call(`/tekenen/${token}/pdf`, { cookie })).status).toBe(200);
+      expect((await login('12345678')).status).toBe(409);
+      expect((await call(`/tekenen/${token}/pdf`)).status).toBe(404);
+      expect(await (await call(`/tekenen/${token}`)).text()).toContain('werkt daarom niet meer');
+    });
+
+    it('blokkeert na tien verkeerde codes, ook voor de goede code', async () => {
+      await zet();
+      for (let i = 0; i < 9; i++) expect((await login('00000000')).status).toBe(401);
+      expect((await login('00000000')).status).toBe(423);
+      expect((await login('12345678')).status).toBe(423);
+    });
   });
 
   it('verlopen link werkt niet', async () => {
