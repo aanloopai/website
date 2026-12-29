@@ -51,6 +51,7 @@ main{max-width:760px;margin:0 auto;padding:20px 16px 56px}.logo{display:block;he
 h1{font-size:26px;line-height:1.25;margin:0 0 12px}h2{font-size:19px;line-height:1.35;margin:28px 0 8px}p{margin:0 0 12px}ul{padding-left:22px;margin:0 0 12px}
 table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:16px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #e2e8f0}th{background:#f1f5f9}
 label.f{display:block;font-weight:600;margin:16px 0 6px}input[type=text]{width:100%;font:inherit;padding:12px;border:1px solid #64748b;border-radius:10px;background:#fff;color:inherit}
+h2.top{margin-top:0}.sig{display:block;width:auto;max-width:240px;max-height:110px;margin:0 0 10px}
 .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.row b{font-weight:600}
 canvas{display:block;width:100%;height:190px;border:2px dashed #64748b;border-radius:10px;background:#fff;touch-action:none;margin-top:6px}
 .chk{display:flex;gap:12px;margin-top:16px;align-items:flex-start}.chk input{width:24px;height:24px;flex:none;margin:2px 0 0}
@@ -95,9 +96,18 @@ fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json
 .catch(function(e){busy=false;$('go').textContent='Overeenkomst ondertekenen';$('fout').textContent=e.message&&!/fetch|JSON|load/i.test(e.message)?e.message:'Ondertekenen is niet gelukt. Controleer uw verbinding en probeer het opnieuw.';$('fout').hidden=false;gate()})});
 size()})();`;
 
-function tekenHtml(doc) {
+// Handtekening van AanloopAI zoals die ook in de PDF komt. Zonder opgeslagen
+// afbeelding staat er alleen de naam.
+function aanloopHtml(b64) {
+  const img = b64 && /^[A-Za-z0-9+/=]+$/.test(b64)
+    ? `<img class="sig" src="data:image/png;base64,${b64}" alt="Handtekening van Mustafa Dogan">` : '';
+  return `<div class="card"><h2 class="top">Ondertekend namens AanloopAI</h2>${img}<p><b>Mustafa Dogan</b><br>Eigenaar, 4M Enterprise (AanloopAI)</p></div>`;
+}
+
+function tekenHtml(doc, aanloopB64) {
   return `<div class="card">${renderHtml(doc.body_markdown)}</div>
-<div class="card"><h2 id="tekenen">Ondertekenen namens ${escapeHtml(doc.bedrijf)}</h2>
+${aanloopHtml(aanloopB64)}
+<div class="card"><h2 class="top" id="tekenen">Ondertekenen namens ${escapeHtml(doc.bedrijf)}</h2>
 <p class="mut">AanloopAI heeft al getekend. Na uw handtekening kunt u de overeenkomst als PDF downloaden.</p>
 <label class="f" for="naam">Volledige naam</label><input type="text" id="naam" maxlength="120" autocomplete="name" value="${escapeHtml(doc.signer_name)}">
 <label class="f" for="functie">Functie</label><input type="text" id="functie" maxlength="80" autocomplete="organization-title" placeholder="Bijvoorbeeld bestuurder">
@@ -110,9 +120,13 @@ function tekenHtml(doc) {
 <p class="mut">Als bewijs bewaren wij het tijdstip, het IP-adres en het type apparaat.</p></div>`;
 }
 
-async function loadAanloopSignature(env) {
+async function loadAanloopB64(env) {
   const row = await env.PORTAL_DB.prepare("SELECT value_b64 FROM portal_assets WHERE key = 'handtekening-aanloopai'").first();
-  return row?.value_b64 ? base64ToBytes(row.value_b64) : null;
+  return row?.value_b64 || null;
+}
+async function loadAanloopSignature(env) {
+  const b64 = await loadAanloopB64(env);
+  return b64 ? base64ToBytes(b64) : null;
 }
 
 async function onderteken(request, env, doc, url) {
@@ -210,7 +224,7 @@ export async function handleTekenen(request, env, url) {
   if (request.method === 'POST') return onderteken(request, env, doc, url);
   if (request.method !== 'GET' && request.method !== 'HEAD') return errorResponse('Methode niet toegestaan', 405);
   if (doc.status === 'signed') return page('Overeenkomst ondertekend', klaarHtml(doc, token));
-  return page('Overeenkomst ondertekenen', tekenHtml(doc), { script: CLIENT_JS });
+  return page('Overeenkomst ondertekenen', tekenHtml(doc, await loadAanloopB64(env)), { script: CLIENT_JS });
 }
 
 // Voor scripts en tests: maakt de rij en geeft het token één keer terug.
