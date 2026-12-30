@@ -17,6 +17,14 @@ faq:
     a: "Begin bij een proces dat vaak terugkomt en weinig juridische afweging vraagt, zoals het aannemen van telefoontjes en het inplannen van afspraken. Meet een paar weken wat het oplevert en breid daarna stap voor stap uit."
   - q: "Moet ik cliënten vertellen dat ze met een AI communiceren?"
     a: "Ja. Vermeld direct in het gesprek of bericht dat het om een digitale assistent gaat en bied altijd de mogelijkheid om door te verbinden met een medewerker. Dat past bij de transparantie die de AVG en de Europese AI-verordening vragen."
+  - q: "Waar moet ik op letten bij een AI-implementatiepartner voor het notariaat?"
+    a: "Let vooral op hoe de partner omgaat met vertrouwelijke cliëntgegevens, want de geheimhoudingsplicht uit artikel 22 van de Wet op het notarisambt raakt ook uw automatisering. Vraag daarom vooraf om een verwerkersovereenkomst volgens artikel 28 AVG, duidelijkheid over opslaglocatie en subverwerkers, en afspraken over het wissen en terughalen van gegevens."
+  - q: "Wanneer is een DPIA nodig voor AI op een notariskantoor?"
+    a: "Een DPIA is volgens artikel 35 AVG verplicht wanneer een verwerking waarschijnlijk een hoog risico oplevert voor de betrokken personen. Bij AI kan dat spelen door nieuwe technologie in combinatie met gevoelige of grootschalig verwerkte cliëntgegevens. Beoordeel dit vóór de start en leg ook vast waarom u een DPIA wel of niet uitvoert."
+  - q: "Hoe meet ik of automatisering op mijn notariskantoor echt tijd oplevert?"
+    a: "Meet vóór de start hoeveel tijd een proces nu kost en vergelijk dat na bijvoorbeeld vier tot acht weken met dezelfde meting. Tel onder meer het aantal telefoontjes, terugbelverzoeken, herinneringen voor ontbrekende stukken en verzette afspraken. Reken ook de tijd mee die medewerkers besteden aan controleren en corrigeren, anders lijkt de winst groter dan die is."
+  - q: "Wat moet er gebeuren als een AI-assistent een vraag van een cliënt niet kan beantwoorden?"
+    a: "De assistent hoort de vraag dan door te zetten naar een medewerker, met een korte samenvatting en de contactgegevens, zonder zelf een antwoord te gokken. Spreek vooraf af welke onderwerpen altijd worden doorgezet, zoals juridisch advies, klachten, spoedgevallen en twijfel over iemands wil of bekwaamheid. Test dit met voorbeeldgesprekken voordat cliënten ermee werken."
 ---
 
 Het telefoontje over een hypotheekakte, de vraag naar een testament, de cliënt die wil weten welke stukken hij nog moet aanleveren: een notariskantoor krijgt dagelijks tientallen vragen, terwijl de medewerkers eigenlijk met dossiers bezig moeten zijn. AI procesautomatisering voor het notariaat helpt om die routine los te trekken van het inhoudelijke werk.
