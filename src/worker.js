@@ -36,6 +36,7 @@ import { retryFailedProvisions } from './lib/activation.js';
 import { nudgeOnboarding } from './lib/onboarding-nudge.js';
 import { handleMcp } from './lib/mcp.js';
 import { rateLimit } from './lib/rate-limit.js';
+import { beoordeelInzending } from './lib/spam-guard.js';
 import { escapeHtml } from './lib/escape.js';
 import { alertStaff, notifyTelegram, formatSubmitTelegram } from './lib/notify.js';
 import { handleDemoIntake, sendIntakeInvite } from './lib/demo-intake.js';
@@ -789,6 +790,37 @@ async function markLeadMail(env, leadId, status, error) {
   }
 }
 
+// Geen Telegram, autoresponder, CRM of lead-telling. De inzender krijgt hetzelfde
+// antwoord als bij een gewone inzending, zodat het filter zich niet verraadt.
+async function handleVerdachteInzending(env, { formType, fields, userEmail, fullName, clientIp, subject, oordeel }) {
+  const leadId = await storeInboundLead(env, { formType, fields, userEmail, fullName, clientIp });
+  if (leadId) {
+    try {
+      await env.PORTAL_DB.prepare('UPDATE inbound_leads SET notitie = ? WHERE id = ?')
+        .bind(`Mogelijk spam (${oordeel.score}): ${oordeel.redenen.join('; ')}`, leadId).run();
+    } catch (err) {
+      console.error('[/api/submit] spam-notitie mislukt:', err.message || err);
+    }
+  }
+  let gemaild = false;
+  try {
+    if (env.BREVO_API_KEY) {
+      await sendBrevoEmail(env.BREVO_API_KEY, {
+        sender: { name: SENDER_NAME, email: SENDER_EMAIL },
+        to: [{ email: NOTIFICATION_EMAIL, name: 'Aanloop AI' }],
+        subject: `[Mogelijk spam] ${subject}`,
+        htmlContent: buildNotificationHtml(formType, fields, userEmail, fullName),
+      }, 'notification');
+      gemaild = true;
+    }
+    await markLeadMail(env, leadId, gemaild ? 'verzonden' : 'mislukt', gemaild ? null : 'BREVO_API_KEY not configured');
+  } catch (err) {
+    await markLeadMail(env, leadId, 'mislukt', err.message || err);
+  }
+  if (!leadId && !gemaild) return jsonResponse({ success: false, message: 'Opslaan mislukt' }, 500);
+  return jsonResponse({ success: true, message: 'Verzonden' });
+}
+
 async function handleSubmit(request, env) {
   let formData;
   try {
@@ -869,6 +901,10 @@ async function handleSubmit(request, env) {
   }
 
   const subject = (fields.subject || `Nieuw ${formType} via aanloopai.nl — ${fields.bedrijf || fullName}`).toString();
+
+  // Verdacht op inhoud: bewaren en gemarkeerd mailen, verder niets (spam-guard.js).
+  const oordeel = beoordeelInzending(fields, 'aanloopai.nl');
+  if (oordeel.spam) return handleVerdachteInzending(env, { formType, fields, userEmail, fullName, clientIp, subject, oordeel });
 
   // System of record first — everything below this line is best-effort delivery.
   const leadId = await storeInboundLead(env, { formType, fields, userEmail, fullName, clientIp });
